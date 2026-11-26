@@ -78,9 +78,9 @@ export default function App() {
       <ControlRail c={c} set={set} onCopy={onCopy} onDownload={onDownload} busy={busy} toast={toast} />
       <Stage w={dims.w} h={dims.h}>
         <div ref={card} className="sheet">
-          {c.mode === 'event' && <EventCard c={c} w={dims.w} h={dims.h} />}
+          {c.mode === 'event' && <EventCard c={c} w={dims.w} h={dims.h} animate={play} />}
           {c.mode === 'stat' && <StatCard c={c} w={dims.w} h={dims.h} play={play} />}
-          {c.mode === 'chart' && <StoryChart c={c} w={dims.w} h={dims.h} />}
+          {c.mode === 'chart' && <StoryChart c={c} w={dims.w} h={dims.h} animate={play} />}
         </div>
       </Stage>
     </div>

@@ -1,0 +1,30 @@
+import { parseSeries, scaleLinear } from '../lib/format'
+
+type Props = { csv: string; w: number; h: number }
+
+export function Spark({ csv, w, h }: Props) {
+  const pts = parseSeries(csv)
+  if (pts.length < 2) return null
+  const vals = pts.map((p) => p.value)
+  const min = Math.min(...vals)
+  const max = Math.max(...vals)
+  const x = scaleLinear(0, pts.length - 1, 0, w)
+  const y = scaleLinear(min, max, h - 6, 6)
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')
+  const area = `M0,${h} ` + pts.map((p, i) => `L${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ') + ` L${w},${h} Z`
+  const last = pts[pts.length - 1]
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true">
+      <defs>
+        <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#cdff4a" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#cdff4a" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill="url(#sparkFill)" />
+      <path d={line} fill="none" stroke="#cdff4a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="7" fill="#cdff4a" />
+      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="16" fill="#cdff4a" opacity="0.18" />
+    </svg>
+  )
+}
