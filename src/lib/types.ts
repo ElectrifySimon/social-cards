@@ -1,6 +1,9 @@
 export type Mode = 'event' | 'stat' | 'chart'
 export type Format = '4:5' | '1:1'
-export type Effect = 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'contour' | 'scan' | 'prism' | 'orbit' | 'flat'
+export type Effect =
+  | 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'contour' | 'scan' | 'prism' | 'orbit'
+  | 'beam' | 'strata' | 'grain' | 'halftone' | 'caustics' | 'chroma' | 'ribbon' | 'eclipse'
+  | 'flat'
 export type FontId = 'grotesk' | 'playfair' | 'system' | 'mono' | 'inter' | 'bebas' | 'dmserif' | 'archivo' | 'oswald'
 export type ChartType = 'line' | 'area' | 'bar'
 export type PortraitPos = 'right' | 'left' | 'none'
@@ -45,6 +48,14 @@ export const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'scan', label: 'Scanlines' },
   { id: 'prism', label: 'Prism bands' },
   { id: 'orbit', label: 'Orbit' },
+  { id: 'beam', label: 'Beam' },
+  { id: 'strata', label: 'Strata' },
+  { id: 'grain', label: 'Film grain' },
+  { id: 'halftone', label: 'Halftone' },
+  { id: 'caustics', label: 'Caustics' },
+  { id: 'chroma', label: 'Chroma bloom' },
+  { id: 'ribbon', label: 'Ribbon' },
+  { id: 'eclipse', label: 'Eclipse' },
   { id: 'flat', label: 'Flat' },
 ]
 

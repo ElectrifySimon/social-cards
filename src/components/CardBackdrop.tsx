@@ -219,6 +219,174 @@ export function CardBackdrop({ w, h, seed = 11, effect, accent, bg, t = 1 }: Pro
       ctx.restore()
     }
 
+
+    if (effect === 'beam') {
+      // one soft light shaft raking across the card
+      const cx = w * (0.15 + 0.7 * (0.5 + 0.5 * Math.sin(ph * 0.5)))
+      ctx.save()
+      ctx.translate(cx, h * 0.45)
+      ctx.rotate(-0.38)
+      const g = ctx.createLinearGradient(-w * 0.22, 0, w * 0.22, 0)
+      g.addColorStop(0, ac(0))
+      g.addColorStop(0.45, ac(0.13))
+      g.addColorStop(0.5, ac(0.2))
+      g.addColorStop(0.55, ac(0.13))
+      g.addColorStop(1, ac(0))
+      ctx.fillStyle = g
+      ctx.fillRect(-w * 0.22, -h, w * 0.44, h * 2)
+      ctx.restore()
+      glow(w * 0.5, h * 0.1, w * 0.9, 0.08)
+    }
+
+    if (effect === 'strata') {
+      // sediment bands: thin accent lines with a slow lateral drift
+      const n = 22
+      for (let i = 0; i < n; i++) {
+        const y = ((i + 0.5) / n) * h + Math.sin(ph + i * 0.32) * 10
+        const a = 0.09 + 0.16 * Math.pow(Math.abs(Math.sin(i * 0.6 + ph * 0.7)), 2)
+        ctx.fillStyle = ac(a)
+        ctx.fillRect(0, y, w, 2)
+        ctx.fillStyle = ac(0.012)
+        ctx.fillRect(0, y + 1.4, w, h / n)
+      }
+      glow(w * 0.78, h * 0.2, w * 0.7, 0.10)
+    }
+
+    if (effect === 'grain') {
+      // duotone wash under film grain: the quietest of the set
+      glow(w * 0.28, h * 0.22, w * 0.85, 0.13)
+      const g2 = ctx.createRadialGradient(w * 0.9, h * 0.88, 0, w * 0.9, h * 0.88, w * 0.7)
+      g2.addColorStop(0, 'rgba(90,140,255,0.10)')
+      g2.addColorStop(1, 'rgba(90,140,255,0)')
+      ctx.fillStyle = g2
+      ctx.fillRect(0, 0, w, h)
+      const g3 = mulberry32(seed + 7)
+      const drift = t * 5
+      for (let i = 0; i < 2600; i++) {
+        const x = (g3() * w + drift) % w
+        const y = (g3() * h + drift * 0.6) % h
+        const a = 0.02 + g3() * 0.09
+        ctx.fillStyle = g3() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`
+        ctx.fillRect(x, y, 1.6, 1.6)
+      }
+    }
+
+    if (effect === 'halftone') {
+      // dot matrix, radius driven by a drifting field, fading down the card
+      const step = 34
+      const cols = Math.ceil(w / step) + 2
+      const rows = Math.ceil(h / step) + 2
+      for (let ix = 0; ix < cols; ix++) {
+        for (let iy = 0; iy < rows; iy++) {
+          const x = ix * step + 10
+          const y = iy * step + 10
+          const f = 0.5 + 0.5 * Math.sin(x / 210 + ph) * Math.cos(y / 260 - ph * 0.8)
+          const fade = 1 - Math.min(1, y / h) * 0.55
+          const r = 0.6 + f * 7.4 * fade
+          ctx.beginPath()
+          ctx.arc(x, y, r, 0, Math.PI * 2)
+          ctx.fillStyle = ac(0.05 + f * 0.16 * fade)
+          ctx.fill()
+        }
+      }
+      glow(w * 0.6, h * 0.15, w * 0.8, 0.08)
+    }
+
+    if (effect === 'caustics') {
+      // overlapping light webs, the look of water on a wall
+      glow(w * 0.5, h * 0.35, w, 0.09)
+      const sets = [
+        { amp: 46, freq: 190, sp: 0.9, a: 0.13 },
+        { amp: 30, freq: 260, sp: -0.7, a: 0.10 },
+        { amp: 64, freq: 150, sp: 1.3, a: 0.07 },
+      ]
+      for (let sIdx = 0; sIdx < sets.length; sIdx++) {
+        const st = sets[sIdx]
+        for (let i = 0; i < 9; i++) {
+          ctx.beginPath()
+          for (let x = 0; x <= w; x += 10) {
+            const y =
+              (h / 9) * i +
+              Math.sin(x / st.freq + i * 0.6 + ph * st.sp) * st.amp +
+              Math.sin(x / (st.freq * 0.45) - ph * st.sp * 1.4) * st.amp * 0.4
+            if (x === 0) ctx.moveTo(x, y)
+            else ctx.lineTo(x, y)
+          }
+          ctx.strokeStyle = ac(st.a)
+          ctx.lineWidth = 1.3
+          ctx.stroke()
+        }
+      }
+    }
+
+    if (effect === 'chroma') {
+      // two huge soft blooms drifting apart and back
+      ctx.save()
+      ctx.filter = `blur(${Math.round(w * 0.09)}px)`
+      blob(w * (0.3 + 0.12 * Math.sin(ph)), h * (0.3 + 0.1 * Math.cos(ph)), w * 0.75, ac(0.42))
+      blob(w * (0.75 + 0.1 * Math.cos(ph + 1.4)), h * (0.68 + 0.08 * Math.sin(ph + 0.6)), w * 0.8, 'rgba(80,140,255,0.30)')
+      blob(w * (0.55 + 0.08 * Math.sin(ph + 2.2)), h * 0.12, w * 0.55, 'rgba(255,150,210,0.14)')
+      ctx.restore()
+      const g3 = mulberry32(seed + 11)
+      for (let i = 0; i < 900; i++) {
+        const x = g3() * w
+        const y = g3() * h
+        ctx.fillStyle = `rgba(255,255,255,${0.01 + g3() * 0.04})`
+        ctx.fillRect(x, y, 1.4, 1.4)
+      }
+    }
+
+    if (effect === 'ribbon') {
+      // one thick silk band crossing the card, graded along its width
+      glow(w * 0.5, h * 0.5, w * 0.9, 0.07)
+      const top = (y: number) => y + Math.sin(y / 150 + ph) * 58
+      ctx.beginPath()
+      for (let x = -20; x <= w + 20; x += 8) {
+        const y = h * 0.30 + Math.sin(x / 300 + ph * 0.8) * 70 - x * 0.10
+        if (x <= -20) ctx.moveTo(x, top(y) - 46)
+        else ctx.lineTo(x, top(y) - 46)
+      }
+      for (let x = w + 20; x >= -20; x -= 8) {
+        const y = h * 0.30 + Math.sin(x / 300 + ph * 0.8) * 70 - x * 0.10
+        ctx.lineTo(x, top(y) + 46)
+      }
+      ctx.closePath()
+      const rg = ctx.createLinearGradient(0, 0, w, h * 0.8)
+      rg.addColorStop(0, ac(0.03))
+      rg.addColorStop(0.45, ac(0.38))
+      rg.addColorStop(0.62, ac(0.82))
+      rg.addColorStop(1, ac(0.06))
+      ctx.fillStyle = rg
+      ctx.fill()
+    }
+
+    if (effect === 'eclipse') {
+      // dark disc with a thin accent rim: the loudest, most graphic one
+      const cx = w * 0.62
+      const cy = h * 0.36
+      const R = w * 0.42
+      glow(cx, cy, w * 0.95, 0.16)
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, 0, Math.PI * 2)
+      const ig = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R)
+      ig.addColorStop(0, 'rgba(0,0,0,0.55)')
+      ig.addColorStop(1, 'rgba(0,0,0,0.9)')
+      ctx.fillStyle = ig
+      ctx.fill()
+      ctx.restore()
+      ctx.beginPath()
+      ctx.arc(cx, cy, R, 0, Math.PI * 2)
+      ctx.strokeStyle = ac(0.55 + 0.2 * Math.sin(ph))
+      ctx.lineWidth = 2.2
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(cx, cy, R + 16 + 4 * Math.sin(ph * 1.5), 0, Math.PI * 2)
+      ctx.strokeStyle = ac(0.12)
+      ctx.lineWidth = 1
+      ctx.stroke()
+    }
+
     if (effect !== 'flat') {
       const vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.95)
       vg.addColorStop(0, `rgba(${B.r},${B.g},${B.b},0)`)
