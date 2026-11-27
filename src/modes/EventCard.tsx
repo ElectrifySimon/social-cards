@@ -12,6 +12,7 @@ export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t:
   return (
     <div
       className={'card ev' + (h < w * 1.1 ? ' is-square' : '') + (c.portraitPos === 'left' ? ' p-left' : '')}
+      data-qr={c.qrSrc ? 'on' : 'off'}
       style={{ width: w, height: h, ...themeVars(c), ['--portrait-w' as string]: String(c.portraitScale) } as React.CSSProperties}
     >
       <CardBackdrop w={w} h={h} effect={c.effect} accent={c.accent} bg={c.bg} t={t} />
