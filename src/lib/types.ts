@@ -1,9 +1,17 @@
 export type Mode = 'event' | 'stat' | 'chart'
 export type Format = '4:5' | '1:1'
+export type Effect = 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'flat'
+export type FontId = 'grotesk' | 'playfair' | 'system' | 'mono'
+export type ChartType = 'line' | 'area' | 'bar'
 
 export type Content = {
   mode: Mode
   format: Format
+  effect: Effect
+  font: FontId
+  chartType: ChartType
+  accent: string
+  bg: string
   kicker: string
   headline: string
   sub: string
@@ -23,9 +31,48 @@ export const DIMS: Record<Format, { w: number; h: number }> = {
   '1:1': { w: 1080, h: 1080 },
 }
 
+export const EFFECTS: { id: Effect; label: string }[] = [
+  { id: 'aurora', label: 'Aurora' },
+  { id: 'mesh', label: 'Mesh' },
+  { id: 'grid', label: 'Grid' },
+  { id: 'rings', label: 'Rings' },
+  { id: 'waves', label: 'Waves' },
+  { id: 'flat', label: 'Flat' },
+]
+
+export const FONTS: { id: FontId; label: string; stack: string }[] = [
+  { id: 'grotesk', label: 'Space Grotesk', stack: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif" },
+  { id: 'playfair', label: 'Playfair Display', stack: "'Playfair Display', Georgia, 'Times New Roman', serif" },
+  { id: 'system', label: 'System sans', stack: "ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+  { id: 'mono', label: 'Monospace', stack: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+]
+
+export const CHART_TYPES: { id: ChartType; label: string }[] = [
+  { id: 'line', label: 'Line' },
+  { id: 'area', label: 'Area' },
+  { id: 'bar', label: 'Bar' },
+]
+
+export const PALETTES: { id: string; label: string; accent: string; bg: string }[] = [
+  { id: 'electric', label: 'Electric lime', accent: '#cdff4a', bg: '#07080a' },
+  { id: 'ice', label: 'Ice cyan', accent: '#5ee8ff', bg: '#060b12' },
+  { id: 'ember', label: 'Ember amber', accent: '#ffb45e', bg: '#0d0805' },
+  { id: 'orchid', label: 'Orchid violet', accent: '#b48cff', bg: '#0a0712' },
+  { id: 'magenta', label: 'Hot magenta', accent: '#ff6fae', bg: '#0d060b' },
+  { id: 'graphite', label: 'Graphite on white ink', accent: '#f4f5f3', bg: '#0b0c0e' },
+]
+
+export const ACCENTS = ['#cdff4a', '#5ee8ff', '#ffb45e', '#ff6fae', '#b48cff', '#f4f5f3']
+export const GROUNDS = ['#07080a', '#101318', '#0a1220', '#140f14', '#0d1410']
+
 export const starter: Content = {
   mode: 'event',
   format: '4:5',
+  effect: 'aurora',
+  font: 'grotesk',
+  chartType: 'area',
+  accent: '#cdff4a',
+  bg: '#07080a',
   kicker: 'SPEAKING AT',
   headline: 'China International CSP Conference',
   sub: '13th edition, CSPPLAZA annual conference',
@@ -37,5 +84,5 @@ export const starter: Content = {
   takeaway: 'Concentrated solar capacity added in 2025, a record year',
   source: 'Source: your dataset',
   csv: '2019,24\n2020,29\n2021,33\n2022,41\n2023,58\n2024,86\n2025,131',
-  callouts: '3,2022,Slow start\n6,2025,Record year',
+  callouts: '3,Slow start\n6,Record year',
 }

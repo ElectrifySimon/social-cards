@@ -1,13 +1,14 @@
 import { CardBackdrop } from '../components/CardBackdrop'
 import portrait from '../assets/portrait.png'
+import { themeVars } from '../lib/theme'
 import type { Content } from '../lib/types'
 
 export function EventCard({ c, w, h, animate }: { c: Content; w: number; h: number; animate: boolean }) {
   const n = c.headline.length
   const size = n > 74 ? 51 : n > 58 ? 58 : n > 42 ? 68 : n > 28 ? 77 : 85
   return (
-    <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h }}>
-      <CardBackdrop w={w} h={h} animate={animate} />
+    <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h, ...themeVars(c) }}>
+      <CardBackdrop w={w} h={h} animate={animate} effect={c.effect} accent={c.accent} bg={c.bg} />
       <div className="frame" />
       <i className="tick tl" /><i className="tick tr" /><i className="tick bl" /><i className="tick br" />
 
@@ -19,10 +20,7 @@ export function EventCard({ c, w, h, animate }: { c: Content; w: number; h: numb
       <h1 className="headline" style={{ fontSize: size }}>{c.headline}</h1>
       <div className="sub">{c.sub}</div>
 
-      <div className="halo" />
-      <div className="portrait-scrim" />
       <img className="portrait" src={portrait} alt="" />
-      <div className="scrim" />
 
       <div className="foot-rule" />
       <div className="card__foot">

@@ -2,6 +2,7 @@ import { CardBackdrop } from '../components/CardBackdrop'
 import { CountUp } from '../components/CountUp'
 import { Spark } from '../components/Spark'
 import { parseSeries } from '../lib/format'
+import { themeVars } from '../lib/theme'
 import type { Content } from '../lib/types'
 
 export function StatCard({ c, w, h, play }: { c: Content; w: number; h: number; play: boolean }) {
@@ -10,8 +11,8 @@ export function StatCard({ c, w, h, play }: { c: Content; w: number; h: number; 
   const first = pts[0]?.value ?? 0
   const delta = first ? Math.round(((c.value - first) / Math.abs(first)) * 100) : 0
   return (
-    <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h }}>
-      <CardBackdrop w={w} h={h} seed={31} animate={play} />
+    <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h, ...themeVars(c) }}>
+      <CardBackdrop w={w} h={h} seed={31} animate={play} effect={c.effect} accent={c.accent} bg={c.bg} />
       <div className="frame" />
       <div className="card__top">
         <div className="kicker">{c.kicker || 'THE NUMBER'}</div>
@@ -34,11 +35,10 @@ export function StatCard({ c, w, h, play }: { c: Content; w: number; h: number; 
       )}
 
       <div className="spark">
-        <Spark csv={c.csv} w={880} h={120} />
+        <Spark csv={c.csv} w={880} h={120} accent={c.accent} />
       </div>
 
       <div className="card__foot">
-        <div className="mono-badge">SB</div>
         <div className="byline">
           <div className="who">{c.who}</div>
           <div className="where">{c.where}</div>

@@ -1,8 +1,9 @@
 import { parseSeries, scaleLinear } from '../lib/format'
+import { rgba } from '../lib/theme'
 
-type Props = { csv: string; w: number; h: number }
+type Props = { csv: string; w: number; h: number; accent: string }
 
-export function Spark({ csv, w, h }: Props) {
+export function Spark({ csv, w, h, accent }: Props) {
   const pts = parseSeries(csv)
   if (pts.length < 2) return null
   const vals = pts.map((p) => p.value)
@@ -17,14 +18,14 @@ export function Spark({ csv, w, h }: Props) {
     <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true">
       <defs>
         <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#cdff4a" stopOpacity="0.34" />
-          <stop offset="100%" stopColor="#cdff4a" stopOpacity="0" />
+          <stop offset="0%" stopColor={accent} stopOpacity="0.34" />
+          <stop offset="100%" stopColor={accent} stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#sparkFill)" />
-      <path d={line} fill="none" stroke="#cdff4a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="7" fill="#cdff4a" />
-      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="16" fill="#cdff4a" opacity="0.18" />
+      <path d={line} fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="7" fill={accent} />
+      <circle cx={x(pts.length - 1)} cy={y(last.value)} r="16" fill={rgba(accent, 0.18)} />
     </svg>
   )
 }

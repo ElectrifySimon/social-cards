@@ -1,4 +1,4 @@
-import type { Content, Format, Mode } from '../lib/types'
+import { ACCENTS, CHART_TYPES, EFFECTS, FONTS, GROUNDS, PALETTES, type ChartType, type Content, type Effect, type FontId, type Format, type Mode } from '../lib/types'
 
 type Props = {
   c: Content
@@ -32,6 +32,22 @@ function Field(props: { label: string; value: string; onChange: (v: string) => v
   )
 }
 
+function Swatches(props: { values: string[]; current: string; onPick: (v: string) => void }) {
+  return (
+    <div className="swatches">
+      {props.values.map((v) => (
+        <button
+          key={v}
+          className={'swatch' + (v.toLowerCase() === props.current.toLowerCase() ? ' on' : '')}
+          style={{ background: v }}
+          onClick={() => props.onPick(v)}
+          aria-label={v}
+        />
+      ))}
+    </div>
+  )
+}
+
 export function ControlRail({ c, set, onCopy, onDownload, busy, toast }: Props) {
   return (
     <aside className="rail">
@@ -49,6 +65,63 @@ export function ControlRail({ c, set, onCopy, onDownload, busy, toast }: Props) 
         {FORMATS.map((f) => (
           <button key={f.id} aria-pressed={c.format === f.id} onClick={() => set({ format: f.id })}>{f.label}</button>
         ))}
+      </div>
+
+      <div className="group">
+        <h2>Look</h2>
+        <label className="field">
+          <span>Palette</span>
+          <select
+            value={PALETTES.find((p) => p.accent.toLowerCase() === c.accent.toLowerCase())?.id ?? 'custom'}
+            onChange={(e) => {
+              const p = PALETTES.find((x) => x.id === e.target.value)
+              if (p) set({ accent: p.accent, bg: p.bg })
+            }}
+          >
+            {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+
+        <label className="field">
+          <span>Typeface</span>
+          <select value={c.font} onChange={(e) => set({ font: e.target.value as FontId })}>
+            {FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+          </select>
+        </label>
+
+        {c.mode === 'chart' && (
+          <label className="field">
+            <span>Chart type</span>
+            <select value={c.chartType} onChange={(e) => set({ chartType: e.target.value as ChartType })}>
+              {CHART_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+          </label>
+        )}
+
+        <label className="field">
+          <span>Background effect</span>
+          <select value={c.effect} onChange={(e) => set({ effect: e.target.value as Effect })}>
+            {EFFECTS.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
+          </select>
+        </label>
+
+        <div className="field">
+          <span>Accent</span>
+          <div className="picker">
+            <input type="color" value={c.accent} onChange={(e) => set({ accent: e.target.value })} />
+            <Swatches values={ACCENTS} current={c.accent} onPick={(v) => set({ accent: v })} />
+          </div>
+        </div>
+
+        <div className="field">
+          <span>Background</span>
+          <div className="picker">
+            <input type="color" value={c.bg} onChange={(e) => set({ bg: e.target.value })} />
+            <Swatches values={GROUNDS} current={c.bg} onPick={(v) => set({ bg: v })} />
+          </div>
+        </div>
+        <div className="hint">Light backgrounds will wash out the white type and the graphite portrait. Dark grounds only.</div>
       </div>
 
       <div className="group">
