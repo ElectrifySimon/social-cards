@@ -117,7 +117,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   letter-spacing:-.028em;font-weight:620;max-width:900px;text-wrap:balance}
 .chart-sub{position:relative;z-index:4;margin:16px 0 0;font-size:25px;color:var(--muted)}
 .chart-body{position:relative;z-index:4;margin-top:30px;padding-top:10px}
-.chart-wrap{position:relative;width:912px;height:470px}
+.chart-wrap{position:relative;width:912px;height:540px}
 .anno{position:absolute;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
 .anno__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-18)}
 .anno__line{width:1px;height:34px;background:linear-gradient(var(--accent-50),var(--accent-06))}
