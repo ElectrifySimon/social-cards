@@ -87,8 +87,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .portrait-wrap.right{right:-26px}
 .portrait-wrap.left{left:-26px}
 .portrait{width:100%;height:auto;display:block;
-  filter:grayscale(.72) contrast(1.06) brightness(1.02) drop-shadow(0 30px 70px rgba(0,0,0,.8))}
-.portrait-wrap.left .portrait{transform:scaleX(-1)}
+  /* rim light separates the silhouette from a dark ground, then the deep shadow */
+  filter:grayscale(.72) contrast(1.06) brightness(1.02)
+    drop-shadow(0 0 1.4px var(--accent-45)) drop-shadow(0 30px 70px rgba(0,0,0,.8))}
+
 .card.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 56px)}
 .card.p-left .headline{max-width:540px}
 .card.p-left .sub{max-width:400px;font-size:26px}
