@@ -5,6 +5,7 @@ Three card modes on one static page: an event card with a cut out portrait, a nu
 Live: https://electrifysimon.github.io/social-cards/
 
 Full guide: [docs/GUIDE.md](docs/GUIDE.md)
+Operator runbook: [docs/RUNBOOK.md](docs/RUNBOOK.md)
 
 ## 🚀 Run
 
