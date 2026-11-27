@@ -21,12 +21,16 @@ export default function App() {
   const [toast, setToast] = useState('')
   const card = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
+  const lastRightScale = useRef(74)
   const dims = DIMS[c.format]
 
   useEffect(() => { saveContent(c) }, [c])
 
   const replay = useCallback(() => {
     cancelAnimationFrame(raf.current)
+    // rAF never fires in a hidden tab, so the card would sit blank at t=0.
+    // Render the finished state instead of an animation nobody can see.
+    if (document.hidden) { setT(1); return }
     const start = performance.now()
     const loop = (now: number) => {
       const p = Math.min(1, (now - start) / DURATION)
@@ -38,11 +42,18 @@ export default function App() {
   }, [])
 
   useEffect(() => { replay() }, [c.mode, c.format, c.portraitPos, replay])
+  useEffect(() => {
+    const onVisible = () => { if (!document.hidden) setT((v) => (v < 1 ? 1 : v)) }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [])
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   const set = (patch: Partial<Content>) => setC((prev) => {
     const next = { ...prev, ...patch }
+    if (prev.portraitPos === 'right' && prev.portraitScale > 0) lastRightScale.current = prev.portraitScale
     if (next.portraitPos === 'left' && next.portraitScale > 56) next.portraitScale = 50
+    if (next.portraitPos === 'right' && prev.portraitPos === 'left') next.portraitScale = lastRightScale.current
     return next
   })
 

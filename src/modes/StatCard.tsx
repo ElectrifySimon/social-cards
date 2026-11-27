@@ -10,7 +10,18 @@ export function StatCard({ c, w, h, t }: { c: Content; w: number; h: number; t: 
   const decimals = Number.isInteger(c.value) ? 0 : 1
   const pts = parseSeries(c.csv)
   const first = pts[0]?.value ?? 0
-  const delta = first ? Math.round(((c.value - first) / Math.abs(first)) * 100) : 0
+  const raw = first ? ((c.value - first) / Math.abs(first)) * 100 : 0
+  const deltaText = Math.abs(raw) >= 100
+    ? Math.round(raw).toLocaleString('en-GB')
+    : raw.toFixed(1).replace(/\.0$/, '')
+  const delta = raw === 0 ? 0 : raw
+  // the hero value has to fit 936px of content width at every digit count
+  const chars = c.value.toLocaleString('en-GB', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).length + (c.unit ? c.unit.length * 0.6 : 0)
+  const valueSize = chars <= 4 ? 252 : chars <= 5 ? 220 : chars <= 6 ? 190 : chars <= 7 ? 164
+    : chars <= 8 ? 142 : chars <= 9 ? 124 : chars <= 11 ? 108 : 92
   return (
     <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h, ...themeVars(c) }}>
       <CardBackdrop w={w} h={h} seed={31} animate={false} effect={c.effect} accent={c.accent} bg={c.bg} />
@@ -20,9 +31,9 @@ export function StatCard({ c, w, h, t }: { c: Content; w: number; h: number; t: 
         <div className="date-pill">{c.source}</div>
       </div>
 
-      <div className="stat__value" style={rise(t, 0.06, 0.4, 22)}>
+      <div className="stat__value" style={{ fontSize: valueSize, ...rise(t, 0.06, 0.4, 22) }}>
         <CountUp value={c.value} decimals={decimals} t={t} />
-        <span className="stat__unit">{c.unit}</span>
+        {c.unit ? <span className="stat__unit">{" " + c.unit}</span> : null}
       </div>
 
       <p className="take" style={rise(t, 0.34, 0.62)}>{c.takeaway}</p>
@@ -30,7 +41,7 @@ export function StatCard({ c, w, h, t }: { c: Content; w: number; h: number; t: 
       {delta !== 0 && (
         <div className="delta" style={rise(t, 0.46, 0.66, 10)}>
           <span className="delta__arrow">{delta > 0 ? '▲' : '▼'}</span>
-          {Math.abs(delta)}% since {pts[0]?.label}
+          {deltaText.replace('-', '')}% since {pts[0]?.label}
         </div>
       )}
 

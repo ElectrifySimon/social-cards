@@ -1,9 +1,22 @@
 import { GIFEncoder, applyPalette, quantize } from 'gifenc'
 import { cardBlob } from './export'
 
-async function nextPaint() {
-  await new Promise((r) => requestAnimationFrame(() => r(null)))
-  await new Promise((r) => requestAnimationFrame(() => r(null)))
+/**
+ * Yields long enough for React to commit and the DOM to settle.
+ * rAF is throttled to zero in a hidden tab, so it must never be the only
+ * signal: the timer resolves the wait regardless of tab visibility.
+ */
+function nextPaint(): Promise<void> {
+  return new Promise((resolve) => {
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      resolve()
+    }
+    requestAnimationFrame(finish)
+    setTimeout(finish, 40)
+  })
 }
 
 export type GifResult = { blob: Blob; frames: number; w: number; h: number }
