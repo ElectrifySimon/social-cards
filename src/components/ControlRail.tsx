@@ -1,3 +1,4 @@
+import { toWhiteQr } from '../lib/qr'
 import { ACCENTS, CHART_TYPES, EFFECTS, FONTS, GROUNDS, PALETTES, type ChartType, type Content, type Effect, type FontId, type Format, type Mode } from '../lib/types'
 
 type Props = {
@@ -153,7 +154,10 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
                 const file = e.target.files && e.target.files[0]
                 if (!file) return
                 const reader = new FileReader()
-                reader.onload = () => set({ qrSrc: String(reader.result || '') })
+                reader.onload = async () => {
+                  const raw = String(reader.result || '')
+                  set({ qrSrc: await toWhiteQr(raw) })
+                }
                 reader.readAsDataURL(file)
               }}
             />
