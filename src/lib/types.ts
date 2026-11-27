@@ -75,7 +75,7 @@ export const starter: Content = {
   font: 'grotesk',
   chartType: 'area',
   portraitPos: 'right',
-  portraitScale: 62,
+  portraitScale: 74,
   accent: '#cdff4a',
   bg: '#07080a',
   kicker: 'SPEAKING AT',
@@ -87,7 +87,7 @@ export const starter: Content = {
   value: 131,
   unit: 'GW',
   takeaway: 'Concentrated solar capacity added in 2025, a record year',
-  source: 'Source: your dataset',
+  source: 'IRENA analysis, 2026',
   csv: '2019,24\n2020,29\n2021,33\n2022,41\n2023,58\n2024,86\n2025,131',
   callouts: '3,Slow start\n6,Record year',
 }

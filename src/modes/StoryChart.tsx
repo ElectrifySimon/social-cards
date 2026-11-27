@@ -21,7 +21,7 @@ export function StoryChart({ c, w, h, t }: { c: Content; w: number; h: number; t
 
       <div className="chart-body" style={rise(t, 0.3, 0.62, 22)}>
         <div className="chart-wrap">
-          <EChart c={c} w={912} h={470} onAnchors={setAnchors} />
+          <EChart c={c} w={912} h={540} onAnchors={setAnchors} />
           {anchors.map((a, i) => (
             <div key={i} className={'anno' + (a.up ? ' up' : ' down')} style={{ left: a.x, top: a.y }}>
               <span className="anno__dot" />

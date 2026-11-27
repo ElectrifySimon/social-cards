@@ -44,7 +44,7 @@ export function EChart({ c, w, h, onAnchors }: Props) {
       animation: false,
       backgroundColor: 'transparent',
       textStyle: { fontFamily: family, color: '#f2f3f5' },
-      grid: { left: 8, right: 74, top: 30, bottom: 30, containLabel: true },
+      grid: { left: 8, right: 74, top: 30, bottom: 16, containLabel: true },
       xAxis: {
         type: 'category',
         data: labels,

@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card.p-left .sub{max-width:400px;font-size:26px}
 
 .card__foot{margin-top:auto;position:relative;z-index:5;display:flex;align-items:center;gap:20px;padding-top:30px}
-.foot-rule{width:64px;height:3px;background:var(--accent);z-index:5;position:relative;margin-top:38px;
+.foot-rule{width:64px;height:3px;background:var(--accent);z-index:5;position:relative;margin-top:34px;
   box-shadow:0 0 24px var(--accent-50)}
 .card__foot .byline{gap:7px}
 .foot-rule + .card__foot{margin-top:16px}
@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chart-head{font-family:var(--font-display,inherit);position:relative;z-index:4;margin:34px 0 0;font-size:60px;line-height:1.05;
   letter-spacing:-.028em;font-weight:620;max-width:900px;text-wrap:balance}
 .chart-sub{position:relative;z-index:4;margin:16px 0 0;font-size:25px;color:var(--muted)}
-.chart-body{position:relative;z-index:4;margin-top:auto;padding-top:24px}
+.chart-body{position:relative;z-index:4;margin-top:30px;padding-top:10px}
 .chart-wrap{position:relative;width:912px;height:470px}
 .anno{position:absolute;transform:translate(-50%,-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
 .anno__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-18)}
@@ -155,3 +155,10 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 56px)}
 .card.is-square.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 44px)}
 .card.is-square.p-left .headline{max-width:560px}
+
+/* typeface control wins over any earlier shorthand */
+.headline,.chart-head,.take,.who{font-family:var(--font-display,inherit)}
+
+/* chart footer spacing: the source line must clear the axis labels */
+.chart-body .source{margin-top:20px}
+.chart-body .card__foot{margin-top:16px}

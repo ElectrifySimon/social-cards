@@ -2,7 +2,10 @@ import { snapdom } from '@zumer/snapdom'
 
 export async function cardBlob(node: HTMLElement, background: string): Promise<Blob> {
   await document.fonts.ready
-  const shot = await snapdom(node, { scale: 1, backgroundColor: background })
+  // snapdom multiplies by devicePixelRatio; cancel it so a retina screen
+  // still exports at the card's real pixel size
+  const dpr = window.devicePixelRatio || 1
+  const shot = await snapdom(node, { scale: 1 / dpr, backgroundColor: background })
   return shot.toBlob({ format: 'png' })
 }
 
