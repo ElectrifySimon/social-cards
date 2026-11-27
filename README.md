@@ -1,33 +1,32 @@
 # Social cards
 
-Three card modes, one page, no server: an event card with a cut-out portrait, a
-number card that counts up, and a story chart with annotated callouts.
+Three card modes on one static page: an event card with a cut out portrait, a number card that counts up, and a story chart with annotated callouts. Everything runs in the browser, including the exports.
 
-**Live:** https://electrifysimon.github.io/social-cards/
+Live: https://electrifysimon.github.io/social-cards/
 
-## Run
+Full guide: [docs/GUIDE.md](docs/GUIDE.md)
+
+## 🚀 Run
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173/social-cards/
+npm run build    # dist/
 ```
 
-## Export
+## 📤 Export
 
-Copy PNG puts a 1080-wide image on the clipboard so you can paste it straight
-into a composer. Download writes the same file with a dated name. Animation is
-preview only; export renders every value at its final state.
+Download writes a 1080 wide PNG, and Copy PNG puts the same image on the clipboard for pasting into a composer. Animated GIF writes 32 frames at 50 ms with a 2 second hold on the finished card.
 
-## Formats
+## 📐 Formats
 
-- 4:5, 1080x1350
-- 1:1, 1080x1080
+- 4:5, 1080 x 1350
+- 1:1, 1080 x 1080
 
-## Stack
+## 🧱 Stack
 
-React 19, Vite, SnapDOM for DOM to PNG capture, Motion for the count-up.
+React 19, Vite, SnapDOM for DOM to PNG capture, ECharts for the charts, gifenc for the GIF, self hosted fonts.
 
-## Portrait
+## 🧍 Portrait
 
-`src/assets/portrait.png` is the default cut-out. Replace it with any transparent
-PNG of the same rough height and the card picks it up.
+`src/assets/portrait.png` is the default cut out, cropped at the microphone line. Replace it with any transparent PNG and the card picks it up, or upload one in the rail.
