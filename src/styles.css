@@ -72,11 +72,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:radial-gradient(circle at 55% 55%,rgba(7,8,10,.96) 0%,rgba(7,8,10,.82) 42%,rgba(7,8,10,0) 70%)}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(100deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.72) 38%,rgba(7,8,10,0) 62%)}
-.portrait{position:absolute;right:-58px;bottom:-34px;height:74%;width:auto;z-index:2;
-  filter:drop-shadow(0 40px 90px rgba(0,0,0,.75)) contrast(1.02)}
+.portrait{position:absolute;right:-26px;bottom:0;width:62%;height:auto;z-index:2;
+  filter:grayscale(.72) contrast(1.06) brightness(1.02) drop-shadow(0 30px 70px rgba(0,0,0,.8))}
 
 .card__foot{margin-top:auto;position:relative;z-index:5;display:flex;align-items:center;gap:20px;padding-top:30px}
-.foot-rule{width:64px;height:3px;background:var(--accent);z-index:5;position:relative;margin-top:auto;
+.foot-rule{width:64px;height:3px;background:var(--accent);z-index:5;position:relative;margin-top:38px;
   box-shadow:0 0 24px var(--accent-50)}
 .card__foot .byline{gap:7px}
 .foot-rule + .card__foot{margin-top:16px}
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .card.is-square{padding:62px 60px 56px}
 .card.is-square .headline{max-width:640px}
-.card.is-square .portrait{height:66%}
+.card.is-square .portrait{width:56%}
 .card.is-square .halo{width:620px;height:620px;right:-90px;bottom:-120px}
 
 /* stat */
