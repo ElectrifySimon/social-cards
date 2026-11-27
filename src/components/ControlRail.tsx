@@ -9,6 +9,8 @@ type Props = {
   onReplay: () => void
   busy: boolean
   toast: string
+  theme: 'dark' | 'light'
+  onToggleTheme: () => void
 }
 
 const MODES: { id: Mode; label: string }[] = [
@@ -50,12 +52,22 @@ function Swatches(props: { values: string[]; current: string; onPick: (v: string
   )
 }
 
-export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy, toast }: Props) {
+export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy, toast, theme, onToggleTheme }: Props) {
   return (
     <aside className="rail">
-      <div className="brand">
-        Social cards
-        <small>Event, number and story-chart cards. Exported at exact pixels.</small>
+      <div className="brandrow">
+        <div className="brand">
+          Social cards
+          <small>Event, number and story-chart cards. Exported at exact pixels.</small>
+        </div>
+        <button
+          className="ui-toggle"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Switch the interface to light' : 'Switch the interface to dark'}
+          title={theme === 'dark' ? 'Light interface' : 'Dark interface'}
+        >
+          {theme === 'dark' ? '\u2600' : '\u263E'}
+        </button>
       </div>
 
       <div className="seg">

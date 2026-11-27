@@ -19,12 +19,20 @@ export default function App() {
   const [t, setT] = useState(1)
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
+  const [uiTheme, setUiTheme] = useState<'dark' | 'light'>(() => {
+    const saved = localStorage.getItem('social-cards:theme')
+    return saved === 'light' ? 'light' : 'dark'
+  })
   const card = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
   const lastRightScale = useRef(74)
   const dims = DIMS[c.format]
 
   useEffect(() => { saveContent(c) }, [c])
+  useEffect(() => {
+    document.documentElement.dataset.theme = uiTheme
+    localStorage.setItem('social-cards:theme', uiTheme)
+  }, [uiTheme])
 
   const replay = useCallback(() => {
     cancelAnimationFrame(raf.current)
@@ -123,7 +131,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <ControlRail c={c} set={set} onCopy={onCopy} onDownload={onDownload} onGif={onGif} onReplay={replay} busy={busy} toast={toast} />
+      <ControlRail c={c} set={set} onCopy={onCopy} onDownload={onDownload} onGif={onGif} onReplay={replay} busy={busy} toast={toast} theme={uiTheme} onToggleTheme={() => setUiTheme((v) => (v === 'dark' ? 'light' : 'dark'))} />
       <Stage w={dims.w} h={dims.h}>
         <div ref={card} className="sheet">
           {c.mode === 'event' && <EventCard c={c} w={dims.w} h={dims.h} t={t} />}
