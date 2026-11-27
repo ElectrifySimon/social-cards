@@ -143,6 +143,27 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
           <div className="hint">PNG or WebP with a transparent background. Stays on your device, never uploaded.</div>
         </div>
 
+        <div className="field upload">
+          <span>QR code</span>
+          <div className="upload__row">
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              onChange={(e) => {
+                const file = e.target.files && e.target.files[0]
+                if (!file) return
+                const reader = new FileReader()
+                reader.onload = () => set({ qrSrc: String(reader.result || '') })
+                reader.readAsDataURL(file)
+              }}
+            />
+            {c.qrSrc ? (
+              <button className="upload__clear" type="button" onClick={() => set({ qrSrc: '' })}>Reset</button>
+            ) : null}
+          </div>
+          <div className="hint">Shown under the date on event cards, on a white plate so it scans.</div>
+        </div>
+
         {c.portraitPos !== 'none' && (
           <label className="field">
             <span>Portrait size {c.portraitScale}%</span>

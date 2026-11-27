@@ -262,3 +262,8 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 :root[data-theme="light"] .brand{color:#4a6600}
 :root[data-theme="light"] .toast{color:#3d5500}
 :root[data-theme="light"] .ui-toggle{border-color:rgba(10,12,10,.22)}
+
+/* QR plate: sits under the date, needs a light quiet zone to scan */
+.card.ev .ev-qr{position:absolute;right:86px;top:112px;width:14%;padding:9px;z-index:3;
+  background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.card.ev .ev-qr img{display:block;width:100%;height:auto;border-radius:4px}

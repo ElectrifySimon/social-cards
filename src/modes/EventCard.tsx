@@ -25,6 +25,12 @@ export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t:
         <span className="ev-meta__date">{c.date}</span>
       </header>
 
+      {c.qrSrc ? (
+        <div className="ev-qr" style={rise(t, 0.42, 0.68, 14)}>
+          <img src={c.qrSrc} alt="" />
+        </div>
+      ) : null}
+
       <div className="ev-copy">
         <h1 className="headline" style={{ fontSize: size, ...rise(t, 0.08, 0.44) }}>{c.headline}</h1>
         <p className="sub" style={rise(t, 0.26, 0.54)}>{c.sub}</p>

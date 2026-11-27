@@ -17,6 +17,7 @@ export type Content = {
   portraitPos: PortraitPos
   portraitScale: number
   portraitSrc: string
+  qrSrc: string
   accent: string
   bg: string
   kicker: string
@@ -98,6 +99,7 @@ export const starter: Content = {
   portraitPos: 'right',
   portraitScale: 74,
   portraitSrc: '',
+  qrSrc: '',
   accent: '#cdff4a',
   bg: '#07080a',
   kicker: 'SPEAKING AT',
