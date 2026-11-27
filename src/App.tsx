@@ -11,9 +11,9 @@ import { loadContent, saveContent } from './lib/store'
 import { DURATION } from './lib/timeline'
 import { DIMS, type Content } from './lib/types'
 
-const GIF_FRAMES = 16
-const GIF_HOLD = 1200  // ms held on the finished frame
-const GIF_DELAY = 85
+const GIF_FRAMES = 32
+const GIF_HOLD = 2000  // ms held on the finished frame, so the loop rests
+const GIF_DELAY = 50
 
 export default function App() {
   const [c, setC] = useState<Content>(loadContent)

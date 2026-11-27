@@ -33,7 +33,7 @@ export async function recordGif(
   delayMs: number,
   background: string,
   onProgress?: (done: number, total: number) => void,
-  holdMs = 1200
+  holdMs = 2000
 ): Promise<GifResult> {
   const gif = GIFEncoder()
   let w = 0
@@ -52,7 +52,7 @@ export async function recordGif(
     if (!ctx) throw new Error('canvas unavailable')
     ctx.drawImage(bmp, 0, 0)
     const { data } = ctx.getImageData(0, 0, w, h)
-    const palette = quantize(data, 128)
+    const palette = quantize(data, 96)
     const index = applyPalette(data, palette)
     gif.writeFrame(index, w, h, { palette, delay: delayMs })
     onProgress?.(i + 1, frames)
@@ -73,7 +73,7 @@ export async function recordGif(
     if (!ctx) throw new Error('canvas unavailable')
     ctx.drawImage(bmp, 0, 0)
     const { data } = ctx.getImageData(0, 0, w, h)
-    const palette = quantize(data, 128)
+    const palette = quantize(data, 96)
     const index = applyPalette(data, palette)
     gif.writeFrame(index, w, h, { palette, delay: holdMs })
     bmp.close()
