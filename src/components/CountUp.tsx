@@ -1,23 +1,9 @@
-import { useEffect, useState } from 'react'
-import { animate } from 'motion'
-import { formatNumber } from '../lib/format'
+import { step } from '../lib/timeline'
 
-type Props = { value: number; decimals?: number; play: boolean }
+type Props = { value: number; decimals?: number; t: number; from?: number }
 
-export function CountUp({ value, decimals = 0, play }: Props) {
-  const [shown, setShown] = useState(play ? 0 : value)
-
-  useEffect(() => {
-    if (!play) { setShown(value); return }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) { setShown(value); return }
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: 'easeOut',
-      onUpdate: (v) => setShown(v),
-    })
-    return () => controls.stop()
-  }, [value, play])
-
-  return <span>{formatNumber(shown, decimals)}</span>
+export function CountUp({ value, decimals = 0, t, from = 0 }: Props) {
+  const p = step(t, 0.12, 0.82)
+  const v = from + (value - from) * p
+  return <>{v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</>
 }

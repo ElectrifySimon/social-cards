@@ -5,6 +5,8 @@ type Props = {
   set: (patch: Partial<Content>) => void
   onCopy: () => void
   onDownload: () => void
+  onGif: () => void
+  onReplay: () => void
   busy: boolean
   toast: string
 }
@@ -48,7 +50,7 @@ function Swatches(props: { values: string[]; current: string; onPick: (v: string
   )
 }
 
-export function ControlRail({ c, set, onCopy, onDownload, busy, toast }: Props) {
+export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy, toast }: Props) {
   return (
     <aside className="rail">
       <div className="brand">
@@ -96,6 +98,26 @@ export function ControlRail({ c, set, onCopy, onDownload, busy, toast }: Props) 
             <select value={c.chartType} onChange={(e) => set({ chartType: e.target.value as ChartType })}>
               {CHART_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
             </select>
+          </label>
+        )}
+
+        <label className="field">
+          <span>Portrait</span>
+          <select value={c.portraitPos} onChange={(e) => set({ portraitPos: e.target.value as Content['portraitPos'] })}>
+            <option value="right">Right</option>
+            <option value="left">Left</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+
+        {c.portraitPos !== 'none' && (
+          <label className="field">
+            <span>Portrait size {c.portraitScale}%</span>
+            <input
+              type="range" min={38} max={c.portraitPos === 'left' ? 56 : 92} step={1}
+              value={c.portraitScale}
+              onChange={(e) => set({ portraitScale: Number(e.target.value) })}
+            />
           </label>
         )}
 
@@ -161,6 +183,8 @@ export function ControlRail({ c, set, onCopy, onDownload, busy, toast }: Props) 
       <div className="actions">
         <button className="btn primary" onClick={onCopy} disabled={busy}>Copy PNG</button>
         <button className="btn" onClick={onDownload} disabled={busy}>Download</button>
+        <button className="btn" onClick={onGif} disabled={busy}>Animated GIF</button>
+        <button className="btn ghost" onClick={onReplay} disabled={busy}>Replay</button>
       </div>
       <div className="toast">{toast}</div>
       <div className="hint">

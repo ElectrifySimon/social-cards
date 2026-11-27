@@ -1,24 +1,25 @@
 import { useState } from 'react'
 import { CardBackdrop } from '../components/CardBackdrop'
 import { EChart, type Anchor } from '../components/EChart'
+import { rise } from '../lib/timeline'
 import { themeVars } from '../lib/theme'
 import type { Content } from '../lib/types'
 
-export function StoryChart({ c, w, h, animate }: { c: Content; w: number; h: number; animate: boolean }) {
+export function StoryChart({ c, w, h, t }: { c: Content; w: number; h: number; t: number }) {
   const [anchors, setAnchors] = useState<Anchor[]>([])
   return (
     <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h, ...themeVars(c) }}>
-      <CardBackdrop w={w} h={h} seed={53} animate={animate} effect={c.effect} accent={c.accent} bg={c.bg} />
+      <CardBackdrop w={w} h={h} seed={53} animate={false} effect={c.effect} accent={c.accent} bg={c.bg} />
       <div className="frame" />
-      <div className="card__top">
+      <div className="card__top" style={rise(t, 0, 0.18)}>
         <div className="kicker">{c.kicker || 'THE CHART'}</div>
         <div className="date-pill">{c.date}</div>
       </div>
 
-      <h1 className="chart-head">{c.headline}</h1>
-      <div className="chart-sub">{c.sub}</div>
+      <h1 className="chart-head" style={rise(t, 0.06, 0.4)}>{c.headline}</h1>
+      <div className="chart-sub" style={rise(t, 0.24, 0.5)}>{c.sub}</div>
 
-      <div className="chart-body">
+      <div className="chart-body" style={rise(t, 0.3, 0.62, 22)}>
         <div className="chart-wrap">
           <EChart c={c} w={912} h={470} onAnchors={setAnchors} />
           {anchors.map((a, i) => (

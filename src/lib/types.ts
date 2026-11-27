@@ -3,6 +3,7 @@ export type Format = '4:5' | '1:1'
 export type Effect = 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'flat'
 export type FontId = 'grotesk' | 'playfair' | 'system' | 'mono'
 export type ChartType = 'line' | 'area' | 'bar'
+export type PortraitPos = 'right' | 'left' | 'none'
 
 export type Content = {
   mode: Mode
@@ -10,6 +11,8 @@ export type Content = {
   effect: Effect
   font: FontId
   chartType: ChartType
+  portraitPos: PortraitPos
+  portraitScale: number
   accent: string
   bg: string
   kicker: string
@@ -71,6 +74,8 @@ export const starter: Content = {
   effect: 'aurora',
   font: 'grotesk',
   chartType: 'area',
+  portraitPos: 'right',
+  portraitScale: 62,
   accent: '#cdff4a',
   bg: '#07080a',
   kicker: 'SPEAKING AT',

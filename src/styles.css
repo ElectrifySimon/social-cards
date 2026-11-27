@@ -72,8 +72,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:radial-gradient(circle at 55% 55%,rgba(7,8,10,.96) 0%,rgba(7,8,10,.82) 42%,rgba(7,8,10,0) 70%)}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(100deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.72) 38%,rgba(7,8,10,0) 62%)}
-.portrait{position:absolute;right:-26px;bottom:0;width:62%;height:auto;z-index:2;
+.portrait-wrap{position:absolute;bottom:0;z-index:2;will-change:transform,opacity}
+.portrait-wrap.right{right:-26px}
+.portrait-wrap.left{left:-26px}
+.portrait{width:100%;height:auto;display:block;
   filter:grayscale(.72) contrast(1.06) brightness(1.02) drop-shadow(0 30px 70px rgba(0,0,0,.8))}
+.portrait-wrap.left .portrait{transform:scaleX(-1)}
+.card.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 56px)}
+.card.p-left .headline{max-width:540px}
+.card.p-left .sub{max-width:400px;font-size:26px}
 
 .card__foot{margin-top:auto;position:relative;z-index:5;display:flex;align-items:center;gap:20px;padding-top:30px}
 .foot-rule{width:64px;height:3px;background:var(--accent);z-index:5;position:relative;margin-top:38px;
@@ -89,7 +96,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .card.is-square{padding:62px 60px 56px}
 .card.is-square .headline{max-width:640px}
-.card.is-square .portrait{width:56%}
+
 .card.is-square .halo{width:620px;height:620px;right:-90px;bottom:-120px}
 
 /* stat */
@@ -137,3 +144,14 @@ input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .swatch.on{border-color:var(--text);transform:scale(1.06)}
+
+input[type="range"]{width:100%;height:22px;background:transparent;appearance:none}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;
+  background:var(--accent);border:0;box-shadow:0 0 0 4px var(--accent-18)}
+.btn.ghost{background:transparent}
+
+/* placement rules live last so the square padding shorthand cannot win */
+.card.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 56px)}
+.card.is-square.p-left{padding-left:calc(var(--portrait-w, 62) * 1% + 44px)}
+.card.is-square.p-left .headline{max-width:560px}
