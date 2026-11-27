@@ -9,7 +9,7 @@ export function StoryChart({ c, w, h, t }: { c: Content; w: number; h: number; t
   const [anchors, setAnchors] = useState<Anchor[]>([])
   return (
     <div className={'card' + (h < w * 1.1 ? ' is-square' : '')} style={{ width: w, height: h, ...themeVars(c) }}>
-      <CardBackdrop w={w} h={h} seed={53} animate={false} effect={c.effect} accent={c.accent} bg={c.bg} />
+      <CardBackdrop w={w} h={h} seed={53} effect={c.effect} accent={c.accent} bg={c.bg}  t={t} />
       <div className="frame" />
       <div className="card__top" style={rise(t, 0, 0.18)}>
         <div className="kicker">{c.kicker || 'THE CHART'}</div>

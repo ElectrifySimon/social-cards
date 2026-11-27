@@ -1,7 +1,7 @@
 export type Mode = 'event' | 'stat' | 'chart'
 export type Format = '4:5' | '1:1'
-export type Effect = 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'flat'
-export type FontId = 'grotesk' | 'playfair' | 'system' | 'mono'
+export type Effect = 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'contour' | 'scan' | 'prism' | 'orbit' | 'flat'
+export type FontId = 'grotesk' | 'playfair' | 'system' | 'mono' | 'inter' | 'bebas' | 'dmserif' | 'archivo' | 'oswald'
 export type ChartType = 'line' | 'area' | 'bar'
 export type PortraitPos = 'right' | 'left' | 'none'
 
@@ -13,6 +13,7 @@ export type Content = {
   chartType: ChartType
   portraitPos: PortraitPos
   portraitScale: number
+  portraitSrc: string
   accent: string
   bg: string
   kicker: string
@@ -40,6 +41,10 @@ export const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'grid', label: 'Grid' },
   { id: 'rings', label: 'Rings' },
   { id: 'waves', label: 'Waves' },
+  { id: 'contour', label: 'Contour' },
+  { id: 'scan', label: 'Scanlines' },
+  { id: 'prism', label: 'Prism bands' },
+  { id: 'orbit', label: 'Orbit' },
   { id: 'flat', label: 'Flat' },
 ]
 
@@ -48,6 +53,11 @@ export const FONTS: { id: FontId; label: string; stack: string }[] = [
   { id: 'playfair', label: 'Playfair Display', stack: "'Playfair Display', Georgia, 'Times New Roman', serif" },
   { id: 'system', label: 'System sans', stack: "ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
   { id: 'mono', label: 'Monospace', stack: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+  { id: 'inter', label: 'Inter', stack: "'Inter', ui-sans-serif, system-ui, sans-serif" },
+  { id: 'bebas', label: 'Bebas Neue', stack: "'Bebas Neue', 'Archivo', Impact, sans-serif" },
+  { id: 'dmserif', label: 'DM Serif Display', stack: "'DM Serif Display', Georgia, serif" },
+  { id: 'archivo', label: 'Archivo', stack: "'Archivo', ui-sans-serif, system-ui, sans-serif" },
+  { id: 'oswald', label: 'Oswald', stack: "'Oswald', 'Archivo', Impact, sans-serif" },
 ]
 
 export const CHART_TYPES: { id: ChartType; label: string }[] = [
@@ -66,7 +76,7 @@ export const PALETTES: { id: string; label: string; accent: string; bg: string }
 ]
 
 export const ACCENTS = ['#cdff4a', '#5ee8ff', '#ffb45e', '#ff6fae', '#b48cff', '#f4f5f3']
-export const GROUNDS = ['#07080a', '#101318', '#0a1220', '#140f14', '#0d1410']
+export const GROUNDS = ['#07080a', '#101318', '#0a1220', '#140f14', '#0d1410', '#f2f0ea', '#e7ebee']
 
 export const starter: Content = {
   mode: 'event',
@@ -76,6 +86,7 @@ export const starter: Content = {
   chartType: 'area',
   portraitPos: 'right',
   portraitScale: 74,
+  portraitSrc: '',
   accent: '#cdff4a',
   bg: '#07080a',
   kicker: 'SPEAKING AT',

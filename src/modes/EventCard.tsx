@@ -1,5 +1,5 @@
 import { CardBackdrop } from '../components/CardBackdrop'
-import portrait from '../assets/portrait.png'
+import builtinPortrait from '../assets/portrait.png'
 import { rise } from '../lib/timeline'
 import { themeVars } from '../lib/theme'
 import type { Content } from '../lib/types'
@@ -7,40 +7,50 @@ import type { Content } from '../lib/types'
 export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t: number }) {
   const n = c.headline.length
   const shrink = c.portraitPos === 'left' ? 0.76 : 1
-  const size = Math.round((n > 74 ? 51 : n > 58 ? 58 : n > 42 ? 68 : n > 28 ? 77 : 85) * shrink)
+  const size = Math.round((n > 74 ? 50 : n > 58 ? 57 : n > 42 ? 66 : n > 28 ? 75 : 84) * shrink)
+  const portrait = c.portraitSrc || builtinPortrait
   return (
     <div
-      className={'card' + (h < w * 1.1 ? ' is-square' : '') + (c.portraitPos === 'left' ? ' p-left' : '')}
+      className={'card ev' + (h < w * 1.1 ? ' is-square' : '') + (c.portraitPos === 'left' ? ' p-left' : '')}
       style={{ width: w, height: h, ...themeVars(c), ['--portrait-w' as string]: String(c.portraitScale) } as React.CSSProperties}
     >
-      <CardBackdrop w={w} h={h} animate={false} effect={c.effect} accent={c.accent} bg={c.bg} />
-      <div className="frame" />
-      <i className="tick tl" /><i className="tick tr" /><i className="tick bl" /><i className="tick br" />
+      <CardBackdrop w={w} h={h} effect={c.effect} accent={c.accent} bg={c.bg} t={t} />
 
-      <div className="card__top" style={rise(t, 0, 0.18)}>
-        <div className="kicker">{c.kicker || 'SPEAKING AT'}</div>
-        <div className="date-pill">{c.date}</div>
+      <div className="ev-side" style={rise(t, 0.04, 0.3)}>
+        <span>{c.kicker || 'EVENT'}</span>
       </div>
 
-      <h1 className="headline" style={{ fontSize: size, ...rise(t, 0.06, 0.42) }}>{c.headline}</h1>
-      <div className="sub" style={rise(t, 0.24, 0.52)}>{c.sub}</div>
+      <header className="card__top ev-meta" style={rise(t, 0, 0.2)}>
+        <span className="ev-meta__type">{c.kicker || 'SPEAKING AT'}</span>
+        <span className="ev-meta__date">{c.date}</span>
+      </header>
+
+      <div className="ev-copy">
+        <h1 className="headline" style={{ fontSize: size, ...rise(t, 0.08, 0.44) }}>{c.headline}</h1>
+        <p className="sub" style={rise(t, 0.26, 0.54)}>{c.sub}</p>
+      </div>
+
+      <div className="foot-rule" style={rise(t, 0.44, 0.6, 8)} />
 
       {c.portraitPos !== 'none' && (
-        <div
-          className={'portrait-wrap ' + c.portraitPos}
-          style={{ width: `${c.portraitScale}%`, ...rise(t, 0.28, 0.86, 30, 0.04) }}
-        >
-          <img className="portrait" src={portrait} alt="" />
-        </div>
+        <>
+          <i className="ev-divider" style={rise(t, 0.3, 0.7, 0, 1)} />
+          <div
+            className={'portrait-wrap ' + c.portraitPos}
+            style={{ width: `${c.portraitScale}%`, ...rise(t, 0.3, 0.88, 30, 0.03) }}
+          >
+            <img className="portrait" src={portrait} alt="" />
+          </div>
+        </>
       )}
 
-      <div className="foot-rule" style={rise(t, 0.46, 0.62, 10)} />
-      <div className="card__foot" style={rise(t, 0.5, 0.72)}>
+      <footer className="card__foot" style={rise(t, 0.52, 0.74)}>
         <div className="byline">
           <div className="who">{c.who}</div>
           <div className="where">{c.where}</div>
         </div>
-      </div>
+      </footer>
+
       <div className="grain" />
     </div>
   )

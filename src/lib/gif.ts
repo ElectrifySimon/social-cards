@@ -32,7 +32,8 @@ export async function recordGif(
   frames: number,
   delayMs: number,
   background: string,
-  onProgress?: (done: number, total: number) => void
+  onProgress?: (done: number, total: number) => void,
+  holdMs = 1200
 ): Promise<GifResult> {
   const gif = GIFEncoder()
   let w = 0
@@ -58,7 +59,26 @@ export async function recordGif(
     bmp.close()
   }
   setT(1)
+  // one held frame with a long delay: same rest for the eye, a fraction of the bytes
+  if (holdMs > 0) {
+    await nextPaint()
+    const blob = await cardBlob(node, background)
+    const bmp = await createImageBitmap(blob)
+    w = bmp.width
+    h = bmp.height
+    const cv = document.createElement('canvas')
+    cv.width = w
+    cv.height = h
+    const ctx = cv.getContext('2d', { willReadFrequently: true })
+    if (!ctx) throw new Error('canvas unavailable')
+    ctx.drawImage(bmp, 0, 0)
+    const { data } = ctx.getImageData(0, 0, w, h)
+    const palette = quantize(data, 128)
+    const index = applyPalette(data, palette)
+    gif.writeFrame(index, w, h, { palette, delay: holdMs })
+    bmp.close()
+  }
   gif.finish()
   const bytes = gif.bytes()
-  return { blob: new Blob([bytes as unknown as BlobPart], { type: 'image/gif' }), frames, w, h }
+  return { blob: new Blob([bytes as unknown as BlobPart], { type: 'image/gif' }), frames: frames + (holdMs > 0 ? 1 : 0), w, h }
 }

@@ -12,6 +12,7 @@ import { DURATION } from './lib/timeline'
 import { DIMS, type Content } from './lib/types'
 
 const GIF_FRAMES = 16
+const GIF_HOLD = 1200  // ms held on the finished frame
 const GIF_DELAY = 85
 
 export default function App() {
@@ -106,7 +107,7 @@ export default function App() {
     try {
       const out = await recordGif(card.current, setT, GIF_FRAMES, GIF_DELAY, c.bg, (done, total) => {
         setToast(`Rendering ${done}/${total}`)
-      })
+      }, GIF_HOLD)
       downloadBlob(out.blob, base + '.gif')
       setToast(`GIF ${out.w}x${out.h}, ${out.frames} frames, ${(out.blob.size / 1048576).toFixed(1)} MB`)
     } catch (err) {

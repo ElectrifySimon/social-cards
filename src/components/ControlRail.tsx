@@ -122,6 +122,27 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
           </select>
         </label>
 
+        <div className="field upload">
+          <span>Your cut-out</span>
+          <div className="upload__row">
+            <input
+              type="file"
+              accept="image/png,image/webp,image/avif"
+              onChange={(e) => {
+                const file = e.target.files && e.target.files[0]
+                if (!file) return
+                const reader = new FileReader()
+                reader.onload = () => set({ portraitSrc: String(reader.result || '') })
+                reader.readAsDataURL(file)
+              }}
+            />
+            {c.portraitSrc ? (
+              <button className="upload__clear" type="button" onClick={() => set({ portraitSrc: '' })}>Reset</button>
+            ) : null}
+          </div>
+          <div className="hint">PNG or WebP with a transparent background. Stays on your device, never uploaded.</div>
+        </div>
+
         {c.portraitPos !== 'none' && (
           <label className="field">
             <span>Portrait size {c.portraitScale}%</span>
@@ -155,7 +176,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
             <Swatches values={GROUNDS} current={c.bg} onPick={(v) => set({ bg: v })} />
           </div>
         </div>
-        <div className="hint">Light backgrounds will wash out the white type and the graphite portrait. Dark grounds only.</div>
+        <div className="hint">Dark and light grounds both work: the type and the line colours switch automatically.</div>
       </div>
 
       <div className="group">
