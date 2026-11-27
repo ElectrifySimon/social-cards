@@ -220,7 +220,7 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.ev .who{font-size:25px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .card.ev .where{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:7px}
 .card.ev .portrait-wrap{bottom:0}
-.card.ev .ev-divider{position:absolute;top:150px;bottom:60px;width:1px;
+.card.ev .ev-divider{display:none;position:absolute;top:150px;bottom:60px;width:1px;
   left:calc(100% - (var(--portrait-w) * 1%) - 30px);
   background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02))}
 .card.ev.p-left .ev-divider{left:auto;right:calc(100% - (var(--portrait-w) * 1%) - 30px)}

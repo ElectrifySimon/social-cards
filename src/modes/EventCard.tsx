@@ -34,7 +34,8 @@ export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t:
 
       {c.portraitPos !== 'none' && (
         <>
-          <i className="ev-divider" style={rise(t, 0.3, 0.7, 0, 1)} />
+          {/* the vertical rule between copy and portrait read as a seam: removed */}
+
           <div
             className={'portrait-wrap ' + c.portraitPos}
             style={{ width: `${c.portraitScale}%`, ...rise(t, 0.3, 0.88, 30, 0.03) }}
