@@ -210,12 +210,13 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.ev .ev-meta__type{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-text);font-weight:600}
 .card.ev .ev-meta__date{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
 .card.ev .ev-side{display:none}
-.card.ev .ev-copy{position:absolute;left:86px;top:190px;right:calc((var(--portrait-w) * 1%) + 96px)}
-.card.ev.p-left .ev-copy{left:calc((var(--portrait-w) * 1%) + 96px);right:86px}
+.card.ev .ev-copy{position:absolute;left:86px;top:190px;right:86px;max-width:720px}
+.card.ev[data-qr='on'] .ev-copy{top:288px}
+.card.ev.p-left .ev-copy{left:86px;right:86px;max-width:720px}
 .card.ev .headline{margin:0 0 22px;line-height:.97;letter-spacing:-.018em;font-weight:600;color:var(--ink)}
-.card.ev .sub{margin:0;font-size:24px;line-height:1.42;color:var(--ink-2);max-width:560px}
+.card.ev .sub{margin:0;font-size:24px;line-height:1.42;color:var(--ink-2);max-width:560px;border-left:0;padding-left:0}
 .card.ev .foot-rule{position:relative;margin-top:26px;width:88px;height:3px;background:var(--accent)}
-.card.ev > .foot-rule{position:absolute;left:86px;bottom:224px;margin:0;width:88px}
+.card.ev > .foot-rule{position:absolute;left:86px;bottom:196px;margin:0;width:88px}
 .card.ev .card__foot{position:absolute;left:86px;right:86px;bottom:74px}
 .card.ev .who{font-size:25px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
 .card.ev .where{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:7px}
@@ -225,8 +226,12 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
   background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02))}
 .card.ev.p-left .ev-divider{left:auto;right:calc(100% - (var(--portrait-w) * 1%) - 30px)}
 .card.ev.is-square .ev-copy{top:160px}
+.card.ev.is-square[data-qr='on'] .ev-copy{top:276px}
+.card.ev.is-square .ev-qr{right:64px;top:276px}
+.card.ev.is-square[data-qr='on'] .ev-copy{top:276px}
 .card.ev.is-square .card__top.ev-meta{top:60px;left:72px;right:72px}
 .card.ev.is-square .ev-copy{left:72px}
+.card.ev.is-square.p-left .ev-copy{left:72px;right:72px}
 .card.ev.is-square .card__foot{left:72px}
 .card.ev.is-square .card__foot{right:72px;bottom:60px}
 
@@ -264,6 +269,6 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 :root[data-theme="light"] .ui-toggle{border-color:rgba(10,12,10,.22)}
 
 /* QR plate: sits under the date, needs a light quiet zone to scan */
-.card.ev .ev-qr{position:absolute;right:86px;top:112px;width:14%;z-index:3;
+.card.ev .ev-qr{position:absolute;right:78px;top:288px;width:14%;max-width:168px;z-index:3;
   background:none;box-shadow:none;padding:0}
 .card.ev .ev-qr img{display:block;width:100%;height:auto}
