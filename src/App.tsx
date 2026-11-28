@@ -61,7 +61,6 @@ export default function App() {
   const set = (patch: Partial<Content>) => setC((prev) => {
     const next = { ...prev, ...patch }
     if (prev.portraitPos === 'right' && prev.portraitScale > 0) lastRightScale.current = prev.portraitScale
-    if (next.portraitPos === 'left' && next.portraitScale > 56) next.portraitScale = 50
     if (next.portraitPos === 'right' && prev.portraitPos === 'left') next.portraitScale = lastRightScale.current
     return next
   })
