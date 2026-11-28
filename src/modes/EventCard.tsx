@@ -1,5 +1,5 @@
 import { CardBackdrop } from '../components/CardBackdrop'
-import builtinPortrait from '../assets/portrait.png'
+import { DEFAULT_PORTRAIT, presetIdFor } from '../lib/portraits'
 import { rise } from '../lib/timeline'
 import { themeVars } from '../lib/theme'
 import type { Content } from '../lib/types'
@@ -8,11 +8,13 @@ export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t:
   const n = c.headline.length
   const shrink = c.portraitPos === 'left' ? 0.76 : 1
   const size = Math.round((n > 74 ? 50 : n > 58 ? 57 : n > 42 ? 66 : n > 28 ? 75 : 84) * shrink)
-  const portrait = c.portraitSrc || builtinPortrait
+  const portrait = c.portraitSrc || DEFAULT_PORTRAIT
+  const portraitId = presetIdFor(c.portraitSrc)
   return (
     <div
       className={'card ev' + (h < w * 1.1 ? ' is-square' : '') + (c.portraitPos === 'left' ? ' p-left' : '')}
       data-qr={c.qrSrc ? 'on' : 'off'}
+      data-portrait={portraitId}
       style={{ width: w, height: h, ...themeVars(c), ['--portrait-w' as string]: String(c.portraitScale) } as React.CSSProperties}
     >
       <CardBackdrop w={w} h={h} effect={c.effect} accent={c.accent} bg={c.bg} t={t} />
