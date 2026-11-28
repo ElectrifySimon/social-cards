@@ -203,3 +203,20 @@ grep -o 'assets/index-[A-Za-z0-9_-]*\.js' dist/index.html
 ## 15. Handover
 
 The site is static. To move it: fork, set `base` in `vite.config.ts` to the new path, enable Pages with the Actions source, and push. No database, no secrets, no server to migrate.
+
+## Password gate
+
+The page is encrypted at build time, so the HTML on Pages carries no bundle
+reference until the password is entered. `staticrypt` runs in the workflow as
+its own step, straight after `npm run build`.
+
+- The passphrase lives in the repo secret `CARD_PASSWORD`, never in the repo.
+- Change it with `printf 'newpass' | gh secret set CARD_PASSWORD`, then
+  re-run the deploy workflow (Actions > Deploy to Pages > Run workflow). A
+  commit is not needed, but the page only re-encrypts on a deploy.
+- The password is short, so the step passes `--short` to skip the length
+  warning. Anything under 14 characters is guessable offline by anyone who
+  downloads `index.html`, so treat this as a curtain, not a lock.
+- Local preview is unaffected: `npm run build && npx vite preview` serves the
+  plain build. Encrypt by hand with
+  `npx staticrypt dist/index.html -p card --short -d dist-enc`.
