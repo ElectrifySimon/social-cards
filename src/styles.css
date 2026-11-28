@@ -213,17 +213,17 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.ev .ev-copy{position:absolute;left:86px;top:190px;right:86px;max-width:720px}
 .card.ev[data-qr='on'] .ev-copy{top:288px}
 /* mirrored layout: the figure holds the left half, the copy its own column on the right */
-.card.ev.p-left .ev-copy{left:42%;right:86px;max-width:none;top:190px}
-.card.ev.p-left[data-qr='on'] .ev-copy{top:288px;right:264px}
+
+
 .card.ev.p-left[data-qr='on'] .ev-copy{right:264px}
 /* with the portrait on the left the QR has to clear the text column */
 .card.ev.p-left .ev-qr{left:auto;right:78px;top:72px}
 /* the footer and its rule run under the left portrait, so they start after it */
 /* footer, rule and copy share one left edge, so the rule sits exactly under the name */
-.card.ev.p-left .card__foot{left:42%}
-.card.ev.p-left .foot-rule{left:42%;width:120px}
-.card.ev.is-square.p-left .card__foot{left:44%}
-.card.ev.is-square.p-left .foot-rule{left:44%;width:110px}
+
+
+
+
 .card.ev .headline{margin:0 0 22px;line-height:.97;letter-spacing:-.018em;font-weight:600;color:var(--ink)}
 .card.ev .sub{margin:0;font-size:24px;line-height:1.42;color:var(--ink-2);max-width:560px;border-left:0;padding-left:0}
 .card.ev .foot-rule{position:relative;margin-top:26px;width:88px;height:3px;background:var(--accent)}
@@ -247,9 +247,9 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.ev.is-square[data-qr='on'] .ev-copy{top:276px}
 .card.ev.is-square .card__top.ev-meta{top:60px;left:72px;right:72px}
 .card.ev.is-square .ev-copy{left:72px}
-.card.ev.is-square.p-left .ev-copy{left:40%;right:72px;top:64px}
+
 /* in 1:1 a 74% figure would reach the headline, so it is capped and the copy stays above it */
-.card.ev.is-square.p-left .portrait-wrap{max-width:60%}
+
 .card.ev.is-square.p-left[data-qr='on'] .ev-copy{right:238px}
 .card.ev.is-square.p-left .ev-qr{left:auto;right:64px;top:64px}
 .card.ev.is-square .card__foot{left:72px}
@@ -292,3 +292,21 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .card.ev .ev-qr{position:absolute;right:78px;top:288px;width:14%;max-width:168px;z-index:3;
   background:none;box-shadow:none;padding:0}
 .card.ev .ev-qr img{display:block;width:100%;height:auto}
+
+/* left composition: figure bottom-left, copy block bottom-right, date carries the
+   top-right corner so the eye runs meta -> copy -> figure without a dead quadrant */
+/* left composition: the date becomes a poster block top-left, the headline sits
+   beside it, and the figure holds the bottom. Three anchors, no dead quadrant. */
+.card.ev.p-left .ev-meta{flex-direction:column;align-items:flex-start;gap:14px;right:auto;max-width:38%;border-bottom:0;padding-bottom:0}
+.card.ev.p-left .ev-meta__date{font-size:54px;line-height:.94;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.card.ev.p-left .ev-copy{left:44%;right:86px;top:330px;max-width:none}
+.card.ev.p-left[data-qr='on'] .ev-copy{right:264px}
+.card.ev.p-left .portrait-wrap{max-width:60%}
+.card.ev.p-left .card__foot{left:60%}
+.card.ev.p-left .foot-rule{left:60%;width:120px}
+.card.ev.is-square.p-left .ev-meta{max-width:40%}
+.card.ev.is-square.p-left .ev-meta__date{font-size:40px}
+.card.ev.is-square.p-left .ev-copy{left:44%;right:72px;top:176px}
+.card.ev.is-square.p-left .portrait-wrap{max-width:56%}
+.card.ev.is-square.p-left .card__foot{left:58%}
+.card.ev.is-square.p-left .foot-rule{left:58%;width:110px}

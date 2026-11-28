@@ -9,9 +9,10 @@ export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t:
   const ladder = n > 74 ? 50 : n > 58 ? 57 : n > 42 ? 66 : n > 28 ? 75 : 84
   // a left portrait eats the reading column, so the type has to be fitted to the
   // width it actually gets, not just to the character count
+  // on the left the copy sits above the figure, in a column of 44% to 92%
   const gutters = h < w * 1.1 ? 26 + 72 : 34 + 86
-  const room = c.portraitPos === 'left' ? w * (1 - c.portraitScale / 100) - gutters : w * 0.62
-  const fit = Math.min(1, Math.max(0.55, room / (w * 0.52)))
+  const room = c.portraitPos === 'left' ? w * 0.44 : w * 0.62
+  const fit = Math.min(1, Math.max(0.55, room / (w * 0.40)))
   const size = Math.round(ladder * (c.portraitPos === 'left' ? fit : 1))
   const portrait = c.portraitSrc || DEFAULT_PORTRAIT
   const portraitId = presetIdFor(c.portraitSrc)
