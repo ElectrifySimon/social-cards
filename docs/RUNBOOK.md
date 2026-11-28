@@ -43,7 +43,9 @@ src/
   lib/gif.ts                 32 frames, 50 ms, 2 s hold
   lib/store.ts               localStorage, key social-cards:v1
   styles.css                 minified, one rule per line
-  assets/portrait.png        built-in cut-out
+  assets/portrait.png        bundled cut-out, studio shot
+  assets/portrait-cop31.png  bundled cut-out, COP31 lectern shot
+  lib/portraits.ts           the menu list, the default, and id lookup
   assets/fonts/*.woff2       seven faces
 docs/GUIDE.md                user guide
 .github/workflows/deploy.yml  Pages build and deploy
@@ -72,7 +74,7 @@ One object, `Content`, in `src/lib/types.ts`. It is persisted whole under `socia
 | `accent`, `bg` | all | hex, free choice, presets are shortcuts |
 | `kicker`, `date` | event | kicker defaults to `SPEAKING AT` |
 | `headline`, `sub` | event | headline size steps by character count |
-| `portraitPos`, `portraitScale`, `portraitSrc` | event | right, left or none; empty source uses the built-in cut-out |
+| `portraitPos`, `portraitScale`, `portraitSrc` | event | right, left or none. Empty source loads the first bundled cut-out; the menu writes a bundled asset URL, the upload field writes a data URL |
 | `qrSrc` | event | empty by default; any uploaded QR is rebuilt white on transparent |
 | `who`, `where` | event | name and organisation |
 | `value`, `unit` | stat | the hero number and its unit |
@@ -114,6 +116,7 @@ Three deliberate choices:
 
 - The QR shares its top edge with the headline, so the right column reads as a block, not a floating sticker.
 - The QR box is nudged 8 px past the text axis. The code carries its own transparent quiet zone, which would otherwise make the visible modules look inset from the date and the divider.
+- Two cut-outs ship in the bundle and the rail selects between them; anything else comes from the upload field. A preset whose torso is longer needs its own bottom offset, or its baked fade finishes inside the footer band and reads as a floating horizontal cut. The COP31 asset sits at `bottom:-104px` for this reason, `-84px` in 1:1.
 - A portrait no longer moves the text column. It is anchored to the bottom and bleeds 26 px off the side. Copy stays on the same axis whatever the portrait is doing. Long copy is handled by the headline size ladder; the portrait starts at y 886, so there is room.
 
 ## 8. Motion
