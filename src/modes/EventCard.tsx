@@ -6,8 +6,13 @@ import type { Content } from '../lib/types'
 
 export function EventCard({ c, w, h, t }: { c: Content; w: number; h: number; t: number }) {
   const n = c.headline.length
-  const shrink = c.portraitPos === 'left' ? 0.76 : 1
-  const size = Math.round((n > 74 ? 50 : n > 58 ? 57 : n > 42 ? 66 : n > 28 ? 75 : 84) * shrink)
+  const ladder = n > 74 ? 50 : n > 58 ? 57 : n > 42 ? 66 : n > 28 ? 75 : 84
+  // a left portrait eats the reading column, so the type has to be fitted to the
+  // width it actually gets, not just to the character count
+  const gutters = h < w * 1.1 ? 26 + 72 : 34 + 86
+  const room = c.portraitPos === 'left' ? w * (1 - c.portraitScale / 100) - gutters : w * 0.62
+  const fit = Math.min(1, Math.max(0.55, room / (w * 0.52)))
+  const size = Math.round(ladder * (c.portraitPos === 'left' ? fit : 1))
   const portrait = c.portraitSrc || DEFAULT_PORTRAIT
   const portraitId = presetIdFor(c.portraitSrc)
   return (
