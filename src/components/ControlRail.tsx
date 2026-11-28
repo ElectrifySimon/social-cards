@@ -1,3 +1,4 @@
+import { PORTRAITS, presetIdFor } from '../lib/portraits'
 import { toWhiteQr } from '../lib/qr'
 import { ACCENTS, CHART_TYPES, EFFECTS, FONTS, GROUNDS, PALETTES, type ChartType, type Content, type Effect, type FontId, type Format, type Mode } from '../lib/types'
 
@@ -123,8 +124,22 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
           </select>
         </label>
 
+        <label className="field">
+          <span>Portrait photo</span>
+          <select
+            value={presetIdFor(c.portraitSrc)}
+            onChange={(e) => {
+              const next = PORTRAITS.find((p) => p.id === e.target.value)
+              if (next) set({ portraitSrc: next.src })
+            }}
+          >
+            {PORTRAITS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+            {presetIdFor(c.portraitSrc) === 'custom' && <option value="custom">Uploaded file</option>}
+          </select>
+        </label>
+
         <div className="field upload">
-          <span>Your cut-out</span>
+          <span>Or upload another cut-out</span>
           <div className="upload__row">
             <input
               type="file"
