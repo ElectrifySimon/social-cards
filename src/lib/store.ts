@@ -7,8 +7,8 @@ export function loadContent(): Content {
     const raw = localStorage.getItem(KEY)
     if (!raw) return starter
     const saved = { ...starter, ...(JSON.parse(raw) as Partial<Content>) }
-    // the number card moved to carousel-card; an old saved mode would render nothing
-    if (saved.mode !== 'event' && saved.mode !== 'chart') saved.mode = 'event'
+    // number and chart cards moved to carousel-card; an old saved mode would render nothing
+    if (saved.mode !== 'event') saved.mode = 'event'
     return saved
   } catch {
     return starter

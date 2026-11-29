@@ -1,6 +1,6 @@
 # Social cards
 
-Three card modes on one static page: an event card with a cut out portrait, a number card that counts up, and a story chart with annotated callouts. Everything runs in the browser, including the exports.
+One card type on a static page: an event card with a cut out portrait. Everything runs in the browser, including the exports. Number cards and charts live in the carousel-card tool.
 
 Live: https://electrifysimon.github.io/social-cards/
 
@@ -26,7 +26,7 @@ Download writes a 1080 wide PNG, and Copy PNG puts the same image on the clipboa
 
 ## 🧱 Stack
 
-React 19, Vite, SnapDOM for DOM to PNG capture, ECharts for the charts, gifenc for the GIF, self hosted fonts.
+React 19, Vite, SnapDOM for DOM to PNG capture, gifenc for the GIF, self hosted fonts.
 
 ## 🧍 Portrait
 

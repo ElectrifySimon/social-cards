@@ -1,4 +1,4 @@
-export type Mode = 'event' | 'chart'
+export type Mode = 'event'
 export type Format = '4:5' | '1:1'
 export type Effect =
   | 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'contour' | 'scan' | 'prism' | 'orbit'
