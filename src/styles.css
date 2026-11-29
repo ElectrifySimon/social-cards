@@ -265,7 +265,38 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:16px;height:16px
 .upload__clear{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);border-radius:8px;
   padding:7px 10px;font-size:11.5px;color:var(--muted)}
 
-/* ---------- contrast guard: every card text colour derives from the ground ---------- */
+/* ---------- carousel: one sentence per slide, the slide carries the argument ---------- */
+.card.car{padding:0}
+.card.car .car-top{position:absolute;top:72px;display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:14px;border-bottom:1px solid var(--line-2);z-index:4;gap:24px}
+.card.car .car-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent-text);font-weight:600}
+.card.car .car-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.18em;color:var(--ink-2)}
+.card.car .car-copy{position:absolute;top:150px;bottom:236px;z-index:4;display:flex;flex-direction:column;justify-content:center}
+.card.car .car-copy__in{max-width:840px;will-change:transform,opacity,clip-path}
+.card.car .car-headline{margin:0;font-family:var(--font-display,inherit);font-weight:600;line-height:.98;
+  letter-spacing:-.022em;color:var(--ink);max-width:840px;text-wrap:balance;hyphens:none}
+.card.car .car-sub{margin:28px 0 0;font-size:26px;line-height:1.45;color:var(--ink-2);max-width:700px;font-weight:450}
+.card.car .car-rule{position:absolute;bottom:196px;width:88px;height:3px;background:var(--accent);z-index:4;
+  box-shadow:0 0 24px var(--accent-50)}
+.card.car .car-foot{position:absolute;bottom:74px;display:flex;align-items:center;z-index:5}
+.card.car .who{font-family:var(--font-display,inherit);font-size:24px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.card.car .where{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.card.car.is-square .car-top{top:60px}
+.card.car.is-square .car-copy{top:132px;bottom:210px}
+.card.car.is-square .car-sub{font-size:24px;max-width:620px;margin-top:24px}
+.card.car.is-square .car-rule{bottom:172px;width:78px}
+.card.car.is-square .car-foot{bottom:60px}
+
+/* slides navigator in the rail */
+.slides{display:flex;align-items:center;gap:8px}
+.slides__count{flex:1;text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;letter-spacing:.12em;color:var(--muted)}
+.slides__btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);
+  display:grid;place-items:center;font-size:15px}
+.slides__btn:disabled{opacity:.4;cursor:default}
+.slides__row{display:flex;gap:8px}
+.slides__row .btn{font-size:12.5px;padding:9px 10px}
+
 .card .headline,.card .take,.card .stat__value,.card .chart-head,.card .sub,
 .card .who,.card .delta,.card .subline{color:var(--ink)}
 .card .where,.card .chart-sub,.card .source,.card .date,.card .anno,.card .note{color:var(--ink-2)}

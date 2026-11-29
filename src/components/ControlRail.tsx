@@ -1,6 +1,6 @@
 import { PORTRAITS, presetIdFor } from '../lib/portraits'
 import { toWhiteQr } from '../lib/qr'
-import { ACCENTS, CHART_TYPES, EFFECTS, FONTS, GROUNDS, PALETTES, type ChartType, type Content, type Effect, type FontId, type Format, type Mode } from '../lib/types'
+import { ACCENTS, ANIMS, CHART_TYPES, EFFECTS, FONTS, GROUNDS, PALETTES, type Anim, type ChartType, type Content, type Effect, type FontId, type Format, type Mode, type Slide } from '../lib/types'
 
 type Props = {
   c: Content
@@ -13,12 +13,17 @@ type Props = {
   toast: string
   theme: 'dark' | 'light'
   onToggleTheme: () => void
+  slide: number
+  onSlide: (i: number) => void
+  onExportAll: () => void
+  onExportPdf: () => void
 }
 
 const MODES: { id: Mode; label: string }[] = [
   { id: 'event', label: 'Event' },
   { id: 'stat', label: 'Number' },
   { id: 'chart', label: 'Chart' },
+  { id: 'carousel', label: 'Carousel' },
 ]
 const FORMATS: { id: Format; label: string }[] = [
   { id: '4:5', label: '4:5' },
@@ -54,7 +59,31 @@ function Swatches(props: { values: string[]; current: string; onPick: (v: string
   )
 }
 
-export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy, toast, theme, onToggleTheme }: Props) {
+export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy, toast, theme, onToggleTheme, slide, onSlide, onExportAll, onExportPdf }: Props) {
+  const carousel = c.mode === 'carousel'
+  const current: Slide = c.slides[Math.min(slide, c.slides.length - 1)] ?? { kicker: '', headline: '', sub: '' }
+
+  const updateSlide = (patch: Partial<Slide>) =>
+    set({ slides: c.slides.map((s, i) => (i === slide ? { ...s, ...patch } : s)) })
+
+  const addSlide = () => {
+    set({ slides: [...c.slides, { kicker: 'NEW SLIDE', headline: 'One sentence that carries the slide', sub: '' }] })
+    onSlide(c.slides.length)
+  }
+
+  const duplicateSlide = () => {
+    const next = [...c.slides]
+    next.splice(slide + 1, 0, { ...current })
+    set({ slides: next })
+    onSlide(slide + 1)
+  }
+
+  const deleteSlide = () => {
+    if (c.slides.length < 2) return
+    set({ slides: c.slides.filter((_, i) => i !== slide) })
+    onSlide(Math.max(0, slide - 1))
+  }
+
   return (
     <aside className="rail">
       <div className="brandrow">
@@ -82,6 +111,21 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
           <button key={f.id} aria-pressed={c.format === f.id} onClick={() => set({ format: f.id })}>{f.label}</button>
         ))}
       </div>
+
+      {carousel && (
+        <>
+          <div className="slides">
+            <button className="slides__btn" onClick={() => onSlide(Math.max(0, slide - 1))} disabled={slide === 0} aria-label="Previous slide">{'\u2039'}</button>
+            <span className="slides__count">SLIDE {slide + 1} / {c.slides.length}</span>
+            <button className="slides__btn" onClick={() => onSlide(Math.min(c.slides.length - 1, slide + 1))} disabled={slide >= c.slides.length - 1} aria-label="Next slide">{'\u203A'}</button>
+          </div>
+          <div className="slides__row">
+            <button className="btn" onClick={addSlide}>Add slide</button>
+            <button className="btn" onClick={duplicateSlide}>Duplicate</button>
+            <button className="btn" onClick={deleteSlide} disabled={c.slides.length < 2}>Delete</button>
+          </div>
+        </>
+      )}
 
       <div className="group">
         <h2>Look</h2>
@@ -115,6 +159,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
           </label>
         )}
 
+        {!carousel && (<>
         <label className="field">
           <span>Portrait</span>
           <select value={c.portraitPos} onChange={(e) => set({ portraitPos: e.target.value as Content['portraitPos'] })}>
@@ -193,6 +238,16 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
             />
           </label>
         )}
+        </>)}
+
+        {carousel && (
+          <label className="field">
+            <span>Animation</span>
+            <select value={c.anim} onChange={(e) => set({ anim: e.target.value as Anim })}>
+              {ANIMS.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+            </select>
+          </label>
+        )}
 
         <label className="field">
           <span>Background effect</span>
@@ -220,9 +275,19 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
       </div>
 
       <div className="group">
-        <h2>Card</h2>
-        <Field label="Kicker" value={c.kicker} onChange={(v) => set({ kicker: v })} />
-        <Field label="Headline" value={c.headline} rows={2} onChange={(v) => set({ headline: v })} />
+        <h2>{carousel ? `Slide ${slide + 1}` : 'Card'}</h2>
+        {carousel ? (
+          <>
+            <Field label="Kicker" value={current.kicker} onChange={(v) => updateSlide({ kicker: v })} />
+            <Field label="Headline" value={current.headline} rows={3} onChange={(v) => updateSlide({ headline: v })} />
+            <Field label="Subline" value={current.sub} rows={3} onChange={(v) => updateSlide({ sub: v })} />
+          </>
+        ) : (
+          <>
+            <Field label="Kicker" value={c.kicker} onChange={(v) => set({ kicker: v })} />
+            <Field label="Headline" value={c.headline} rows={2} onChange={(v) => set({ headline: v })} />
+          </>
+        )}
         {c.mode === 'event' && (
           <>
             <Field label="Subline" value={c.sub} onChange={(v) => set({ sub: v })} />
@@ -255,13 +320,21 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
 
       <div className="actions">
         <button className="btn primary" onClick={onCopy} disabled={busy}>Copy PNG</button>
-        <button className="btn" onClick={onDownload} disabled={busy}>Download</button>
-        <button className="btn" onClick={onGif} disabled={busy}>Animated GIF</button>
+        <button className="btn" onClick={onDownload} disabled={busy}>{carousel ? 'Download slide' : 'Download'}</button>
+        {!carousel && <button className="btn" onClick={onGif} disabled={busy}>Animated GIF</button>}
         <button className="btn ghost" onClick={onReplay} disabled={busy}>Replay</button>
       </div>
+      {carousel && (
+        <div className="actions">
+          <button className="btn" onClick={onExportAll} disabled={busy}>All slides, PNG</button>
+          <button className="btn" onClick={onExportPdf} disabled={busy}>PDF for LinkedIn</button>
+        </div>
+      )}
       <div className="toast">{toast}</div>
       <div className="hint">
-        Count-ups and the typed headline are preview only. Export freezes every value at its final state.
+        {carousel
+          ? 'One sentence per slide. The PNG set and the PDF export every slide at the chosen size, in order.'
+          : 'Count-ups and the typed headline are preview only. Export freezes every value at its final state.'}
       </div>
     </aside>
   )

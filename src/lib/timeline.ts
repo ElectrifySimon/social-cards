@@ -1,3 +1,6 @@
+import type { CSSProperties } from 'react'
+import type { Anim } from './types'
+
 export const DURATION = 1500
 
 export function clamp01(v: number) {
@@ -20,5 +23,24 @@ export function rise(t: number, a: number, b: number, dist = 18, scale = 0) {
   return {
     opacity: e,
     transform: `translateY(${(1 - e) * dist}px)${scale ? ` scale(${s})` : ''}`,
+  }
+}
+
+/** One element's entrance, chosen by the animation preset. */
+export function entrance(anim: Anim, t: number, a: number, b: number, dist = 18): CSSProperties {
+  const e = step(t, a, b)
+  switch (anim) {
+    case 'none':
+      return {}
+    case 'fade':
+      return { opacity: e }
+    case 'blur':
+      return { opacity: e, filter: `blur(${((1 - e) * 12).toFixed(2)}px)` }
+    case 'wipe':
+      // the element is painted from its bottom edge upward, so the copy rises out of the ground
+      return { clipPath: `inset(${((1 - e) * 100).toFixed(2)}% 0 0 0)`, opacity: e > 0 ? 1 : 0 }
+    case 'rise':
+    default:
+      return rise(t, a, b, dist)
   }
 }

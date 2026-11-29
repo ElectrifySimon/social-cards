@@ -6,7 +6,11 @@ export function loadContent(): Content {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return starter
-    return { ...starter, ...(JSON.parse(raw) as Partial<Content>) }
+    const saved = { ...starter, ...(JSON.parse(raw) as Partial<Content>) }
+    // content saved before the carousel existed carries no slides or animation
+    if (!Array.isArray(saved.slides) || saved.slides.length === 0) saved.slides = starter.slides
+    if (!saved.anim) saved.anim = starter.anim
+    return saved
   } catch {
     return starter
   }

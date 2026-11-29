@@ -4,7 +4,9 @@ import { Stage } from './components/Stage'
 import { EventCard } from './modes/EventCard'
 import { StatCard } from './modes/StatCard'
 import { StoryChart } from './modes/StoryChart'
+import { Carousel } from './modes/Carousel'
 import { cardBlob, copyPng, downloadBlob } from './lib/export'
+import { blobToJpeg, jpegsToPdf, type Jpeg } from './lib/pdf'
 import { recordGif } from './lib/gif'
 import { slug } from './lib/format'
 import { loadContent, saveContent } from './lib/store'
@@ -20,6 +22,7 @@ export default function App() {
   const [t, setT] = useState(1)
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
+  const [slide, setSlide] = useState(0)
   const [uiTheme, setUiTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('social-cards:theme')
     return saved === 'light' ? 'light' : 'dark'
@@ -51,6 +54,8 @@ export default function App() {
   }, [])
 
   useEffect(() => { replay() }, [c.mode, c.format, c.portraitPos, replay])
+  // a new slide replays its entrance, so the editor shows the chosen animation
+  useEffect(() => { if (c.mode === 'carousel') replay() }, [slide, c.anim, c.mode, replay])
   useEffect(() => {
     const onVisible = () => { if (!document.hidden) setT((v) => (v < 1 ? 1 : v)) }
     document.addEventListener('visibilitychange', onVisible)
@@ -66,9 +71,65 @@ export default function App() {
   })
 
   const base = useMemo(
-    () => `${new Date().toISOString().slice(0, 10)}-${c.mode}-${slug(c.headline || c.takeaway)}`,
-    [c.mode, c.headline, c.takeaway]
+    () => `${new Date().toISOString().slice(0, 10)}-${c.mode}-${slug(c.mode === 'carousel' ? c.slides[0]?.headline ?? '' : c.headline || c.takeaway)}`,
+    [c.mode, c.headline, c.takeaway, c.slides]
   )
+
+  // the slide array can shrink under the cursor when a slide is deleted
+  const active = Math.min(slide, Math.max(0, c.slides.length - 1))
+
+  const wait = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+
+  async function captureSlide(i: number): Promise<Blob | null> {
+    if (!card.current || c.mode !== 'carousel') return null
+    if (i !== active) {
+      setSlide(i)
+      await wait()
+    }
+    return cardBlob(card.current, c.bg)
+  }
+
+  async function onExportAll() {
+    if (!card.current || c.mode !== 'carousel') return
+    setBusy(true)
+    setT(1)
+    try {
+      for (let i = 0; i < c.slides.length; i++) {
+        const blob = await captureSlide(i)
+        if (!blob) continue
+        downloadBlob(blob, `${base}-${String(i + 1).padStart(2, '0')}.png`)
+        setToast(`Saved slide ${i + 1}/${c.slides.length}`)
+        await new Promise((r) => setTimeout(r, 250))
+      }
+      setToast(`Saved ${c.slides.length} slides at ${dims.w}x${dims.h}`)
+    } catch (err) {
+      setToast('Export failed: ' + (err instanceof Error ? err.message : String(err)))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function onExportPdf() {
+    if (!card.current || c.mode !== 'carousel') return
+    setBusy(true)
+    setT(1)
+    try {
+      const pages: Jpeg[] = []
+      for (let i = 0; i < c.slides.length; i++) {
+        const blob = await captureSlide(i)
+        if (!blob) continue
+        pages.push(await blobToJpeg(blob, dims.w, dims.h))
+        setToast(`Building PDF ${i + 1}/${c.slides.length}`)
+      }
+      const pdf = jpegsToPdf(pages, dims.w, dims.h)
+      downloadBlob(pdf, `${base}.pdf`)
+      setToast(`Saved PDF, ${pages.length} pages, ${(pdf.size / 1048576).toFixed(1)} MB`)
+    } catch (err) {
+      setToast('PDF failed: ' + (err instanceof Error ? err.message : String(err)))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function render(): Promise<Blob | null> {
     if (!card.current) return null
@@ -131,12 +192,17 @@ export default function App() {
 
   return (
     <div className="app">
-      <ControlRail c={c} set={set} onCopy={onCopy} onDownload={onDownload} onGif={onGif} onReplay={replay} busy={busy} toast={toast} theme={uiTheme} onToggleTheme={() => setUiTheme((v) => (v === 'dark' ? 'light' : 'dark'))} />
+      <ControlRail
+        c={c} set={set} onCopy={onCopy} onDownload={onDownload} onGif={onGif} onReplay={replay}
+        busy={busy} toast={toast} theme={uiTheme} onToggleTheme={() => setUiTheme((v) => (v === 'dark' ? 'light' : 'dark'))}
+        slide={active} onSlide={setSlide} onExportAll={onExportAll} onExportPdf={onExportPdf}
+      />
       <Stage w={dims.w} h={dims.h}>
         <div ref={card} className="sheet">
           {c.mode === 'event' && <EventCard c={c} w={dims.w} h={dims.h} t={t} />}
           {c.mode === 'stat' && <StatCard c={c} w={dims.w} h={dims.h} t={t} />}
           {c.mode === 'chart' && <StoryChart c={c} w={dims.w} h={dims.h} t={t} />}
+          {c.mode === 'carousel' && <Carousel c={c} w={dims.w} h={dims.h} t={t} index={active} />}
         </div>
       </Stage>
     </div>
