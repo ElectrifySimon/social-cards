@@ -9,8 +9,9 @@ Live at https://electrifysimon.github.io/social-cards/
 | Mode | Use it for | Main field |
 |---|---|---|
 | Event | You speaking, a session, a panel | Headline, date, venue, portrait |
-| Number | One figure that carries the argument | Value, unit, takeaway |
 | Story chart | A trend with a shape | CSV, chart type, callouts |
+
+Number cards moved to the carousel-card tool (`electrifysimon.github.io/carousel-card/`). This page builds event cards and charts only.
 
 Format is 4:5 portrait (1080 by 1350) or 1:1 square (1080 by 1080).
 
