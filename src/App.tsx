@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ControlRail } from './components/ControlRail'
 import { Stage } from './components/Stage'
 import { EventCard } from './modes/EventCard'
-import { StatCard } from './modes/StatCard'
 import { StoryChart } from './modes/StoryChart'
 import { cardBlob, copyPng, downloadBlob } from './lib/export'
 import { recordGif } from './lib/gif'
@@ -135,7 +134,6 @@ export default function App() {
       <Stage w={dims.w} h={dims.h}>
         <div ref={card} className="sheet">
           {c.mode === 'event' && <EventCard c={c} w={dims.w} h={dims.h} t={t} />}
-          {c.mode === 'stat' && <StatCard c={c} w={dims.w} h={dims.h} t={t} />}
           {c.mode === 'chart' && <StoryChart c={c} w={dims.w} h={dims.h} t={t} />}
         </div>
       </Stage>
