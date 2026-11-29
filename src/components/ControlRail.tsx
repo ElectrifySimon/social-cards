@@ -54,8 +54,8 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
     <aside className="rail">
       <div className="brandrow">
         <div className="brand">
-          Social cards
-          <small>Event cards. Exported at exact pixels.</small>
+          Event card
+          <small>Speaker card for a session, panel or talk. Saved at exact size.</small>
         </div>
         <button
           className="ui-toggle"
@@ -74,9 +74,9 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
       </div>
 
       <div className="group">
-        <h2>Look</h2>
+        <h2>Style</h2>
         <label className="field">
-          <span>Palette</span>
+          <span>Colours</span>
           <select
             value={PALETTES.find((p) => p.accent.toLowerCase() === c.accent.toLowerCase())?.id ?? 'custom'}
             onChange={(e) => {
@@ -90,7 +90,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
         </label>
 
         <label className="field">
-          <span>Typeface</span>
+          <span>Font</span>
           <select value={c.font} onChange={(e) => set({ font: e.target.value as FontId })}>
             {FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
           </select>
@@ -98,7 +98,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
 
         
         <label className="field">
-          <span>Portrait</span>
+          <span>Photo position</span>
           <select value={c.portraitPos} onChange={(e) => set({ portraitPos: e.target.value as Content['portraitPos'] })}>
             <option value="right">Right</option>
             <option value="left">Left</option>
@@ -107,7 +107,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
         </label>
 
         <label className="field">
-          <span>Portrait photo</span>
+          <span>Photo</span>
           <select
             value={presetIdFor(c.portraitSrc)}
             onChange={(e) => {
@@ -116,12 +116,12 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
             }}
           >
             {PORTRAITS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-            {presetIdFor(c.portraitSrc) === 'custom' && <option value="custom">Uploaded file</option>}
+            {presetIdFor(c.portraitSrc) === 'custom' && <option value="custom">Uploaded photo</option>}
           </select>
         </label>
 
         <div className="field upload">
-          <span>Or upload another cut-out</span>
+          <span>Upload a photo</span>
           <div className="upload__row">
             <input
               type="file"
@@ -135,7 +135,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
               }}
             />
             {c.portraitSrc ? (
-              <button className="upload__clear" type="button" onClick={() => set({ portraitSrc: '' })}>Reset</button>
+              <button className="upload__clear" type="button" onClick={() => set({ portraitSrc: '' })}>Start over</button>
             ) : null}
           </div>
           <div className="hint">PNG or WebP with a transparent background. Stays on your device, never uploaded.</div>
@@ -159,7 +159,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
               }}
             />
             {c.qrSrc ? (
-              <button className="upload__clear" type="button" onClick={() => set({ qrSrc: '' })}>Reset</button>
+              <button className="upload__clear" type="button" onClick={() => set({ qrSrc: '' })}>Start over</button>
             ) : null}
           </div>
           <div className="hint">Shown under the date on event cards, on a white plate so it scans.</div>
@@ -167,7 +167,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
 
         {c.portraitPos !== 'none' && (
           <label className="field">
-            <span>Portrait size {c.portraitScale}%</span>
+            <span>Photo size {c.portraitScale}%</span>
             <input
               type="range" min={38} max={c.portraitPos === 'left' ? 56 : 92} step={1}
               value={c.portraitScale}
@@ -177,14 +177,14 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
         )}
 
         <label className="field">
-          <span>Background effect</span>
+          <span>Backdrop</span>
           <select value={c.effect} onChange={(e) => set({ effect: e.target.value as Effect })}>
             {EFFECTS.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
           </select>
         </label>
 
         <div className="field">
-          <span>Accent</span>
+          <span>Accent colour</span>
           <div className="picker">
             <input type="color" value={c.accent} onChange={(e) => set({ accent: e.target.value })} />
             <Swatches values={ACCENTS} current={c.accent} onPick={(v) => set({ accent: v })} />
@@ -192,7 +192,7 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
         </div>
 
         <div className="field">
-          <span>Background</span>
+          <span>Background colour</span>
           <div className="picker">
             <input type="color" value={c.bg} onChange={(e) => set({ bg: e.target.value })} />
             <Swatches values={GROUNDS} current={c.bg} onPick={(v) => set({ bg: v })} />
@@ -202,28 +202,28 @@ export function ControlRail({ c, set, onCopy, onDownload, onGif, onReplay, busy,
       </div>
 
       <div className="group">
-        <h2>Card</h2>
-        <Field label="Kicker" value={c.kicker} onChange={(v) => set({ kicker: v })} />
+        <h2>Text</h2>
+        <Field label="Small label" value={c.kicker} onChange={(v) => set({ kicker: v })} />
         <Field label="Headline" value={c.headline} rows={2} onChange={(v) => set({ headline: v })} />
         {c.mode === 'event' && (
           <>
-            <Field label="Subline" value={c.sub} onChange={(v) => set({ sub: v })} />
+            <Field label="Supporting line" value={c.sub} onChange={(v) => set({ sub: v })} />
             <Field label="Date" value={c.date} onChange={(v) => set({ date: v })} />
           </>
         )}
                       </div>
 
       <div className="group">
-        <h2>Byline</h2>
+        <h2>Footer</h2>
         <Field label="Name" value={c.who} onChange={(v) => set({ who: v })} />
         <Field label="Affiliation" value={c.where} onChange={(v) => set({ where: v })} />
       </div>
 
       <div className="actions">
-        <button className="btn primary" onClick={onCopy} disabled={busy}>Copy PNG</button>
-        <button className="btn" onClick={onDownload} disabled={busy}>Download</button>
-        <button className="btn" onClick={onGif} disabled={busy}>Animated GIF</button>
-        <button className="btn ghost" onClick={onReplay} disabled={busy}>Replay</button>
+        <button className="btn primary" onClick={onCopy} disabled={busy}>Copy image</button>
+        <button className="btn" onClick={onDownload} disabled={busy}>Download image</button>
+        <button className="btn" onClick={onGif} disabled={busy}>Save as GIF</button>
+        <button className="btn ghost" onClick={onReplay} disabled={busy}>Play again</button>
       </div>
       <div className="toast">{toast}</div>
       <div className="hint">

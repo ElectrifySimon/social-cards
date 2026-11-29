@@ -85,15 +85,15 @@ export default function App() {
     const blob = await render()
     if (!blob) return
     const ok = await copyPng(blob)
-    if (ok) setToast(`Copied ${dims.w}x${dims.h}`)
-    else { downloadBlob(blob, base + '.png'); setToast('Clipboard blocked, downloaded instead') }
+    if (ok) setToast('Image copied')
+    else { downloadBlob(blob, base + '.png'); setToast('Copied image blocked, so it was downloaded') }
   }
 
   async function onDownload() {
     const blob = await render()
     if (!blob) return
     downloadBlob(blob, base + '.png')
-    setToast(`Saved ${dims.w}x${dims.h}`)
+    setToast('Image saved')
   }
 
   async function onGif() {
