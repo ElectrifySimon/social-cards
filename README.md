@@ -1,13 +1,33 @@
-# Social cards
+<p align="center">
+  <img src="assets/logo.png" alt="" width="72" height="72">
+</p>
 
-One card type on a static page: an event card with a cut out portrait. Everything runs in the browser, including the exports. Number cards and charts live in the carousel-card tool.
+<h1 align="center">Event card</h1>
 
-Live: https://electrifysimon.github.io/social-cards/
+<p align="center">One card, a cut-out portrait, a QR code. Exported in seconds.</p>
 
-Full guide: [docs/GUIDE.md](docs/GUIDE.md)
-Operator runbook: [docs/RUNBOOK.md](docs/RUNBOOK.md)
+<p align="center">
+  <a href="https://electrifysimon.github.io/social-cards/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/social-cards?style=flat-square&color=9AA3AD&labelColor=0E1116">
+</p>
 
-## 🚀 Run
+## What it does
+
+A single card type, built to be finished in under a minute.
+
+- Cut-out portrait, cropped at the microphone line, with size and position controls.
+- Small label, headline, supporting line, date and footer.
+- Name and affiliation block.
+- QR code from a link, a line of text, or an uploaded image.
+- 4:5 (1080 by 1350) or 1:1 (1080 by 1080).
+
+## Export
+
+Download writes a 1080 wide PNG. Copy PNG puts the same image on the clipboard. Animated GIF writes 32 frames at 50 ms with a two second hold on the finished card.
+
+## Run it
 
 ```bash
 npm install
@@ -15,19 +35,19 @@ npm run dev      # http://localhost:5173/social-cards/
 npm run build    # dist/
 ```
 
-## 📤 Export
+## How it works
 
-Download writes a 1080 wide PNG, and Copy PNG puts the same image on the clipboard for pasting into a composer. Animated GIF writes 32 frames at 50 ms with a 2 second hold on the finished card.
+React 19, Vite, SnapDOM for DOM to PNG, gifenc for the GIF, self-hosted fonts. No backend, nothing uploaded.
 
-## 📐 Formats
+Replace `src/assets/portrait.png` with any transparent PNG and the card picks it up, or upload one in the rail.
 
-- 4:5, 1080 x 1350
-- 1:1, 1080 x 1080
+## Limits
 
-## 🧱 Stack
+- One card type on purpose. Number cards and chart cards live in [carousel-card](https://github.com/ElectrifySimon/carousel-card).
+- The published site is passphrase gated.
 
-React 19, Vite, SnapDOM for DOM to PNG capture, gifenc for the GIF, self hosted fonts.
+## Licence
 
-## 🧍 Portrait
+MIT. See `LICENSE`.
 
-`src/assets/portrait.png` is the default cut out, cropped at the microphone line. Replace it with any transparent PNG and the card picks it up, or upload one in the rail.
+
