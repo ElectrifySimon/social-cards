@@ -9,9 +9,8 @@ Live at https://electrifysimon.github.io/social-cards/
 | Mode | Use it for | Main field |
 |---|---|---|
 | Event | You speaking, a session, a panel | Headline, date, venue, portrait |
-| Story chart | A trend with a shape | CSV, chart type, callouts |
 
-Number cards moved to the carousel-card tool (`electrifysimon.github.io/carousel-card/`). This page builds event cards and charts only.
+Number cards and charts moved to the carousel-card tool (`electrifysimon.github.io/carousel-card/`). This page builds event cards only.
 
 Format is 4:5 portrait (1080 by 1350) or 1:1 square (1080 by 1080).
 
@@ -28,8 +27,6 @@ Every control sits in the rail on the left. Text fields write straight onto the 
 | Sub | One supporting sentence |
 | Date | Sits top right on an event card |
 | Who, Where | The byline block at the foot |
-| Value, Unit, Takeaway | Number card only |
-| CSV, Chart type, Callouts | Story chart only |
 
 ## 🎨 Look
 
@@ -85,7 +82,7 @@ Deploy is a push to `main`. A Pages workflow builds and publishes `dist`.
 
 ## 🧾 Licences
 
-MIT and Apache 2.0 only. Export uses snapdom (MIT), the GIF encoder is gifenc (MIT), charts are Apache ECharts (Apache 2.0), and fonts are self hosted under the SIL Open Font Licence. No AGPL, no GPL.
+MIT and Apache 2.0 only. Export uses snapdom (MIT), the GIF encoder is gifenc (MIT), and fonts are self hosted under the SIL Open Font Licence. No AGPL, no GPL.
 
 ## 🔧 When something looks wrong
 
