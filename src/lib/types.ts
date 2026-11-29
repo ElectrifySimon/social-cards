@@ -1,5 +1,7 @@
-export type Mode = 'event' | 'stat' | 'chart'
+export type Mode = 'event' | 'stat' | 'chart' | 'carousel'
 export type Format = '4:5' | '1:1'
+export type Anim = 'rise' | 'fade' | 'wipe' | 'blur' | 'none'
+export type Slide = { kicker: string; headline: string; sub: string }
 export type Effect =
   | 'aurora' | 'mesh' | 'grid' | 'rings' | 'waves' | 'contour' | 'scan' | 'prism' | 'orbit'
   | 'beam' | 'strata' | 'grain' | 'halftone' | 'caustics' | 'chroma' | 'ribbon' | 'eclipse'
@@ -12,6 +14,8 @@ export type Content = {
   mode: Mode
   format: Format
   effect: Effect
+  anim: Anim
+  slides: Slide[]
   font: FontId
   chartType: ChartType
   portraitPos: PortraitPos
@@ -60,6 +64,14 @@ export const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'flat', label: 'Flat' },
 ]
 
+export const ANIMS: { id: Anim; label: string }[] = [
+  { id: 'rise', label: 'Rise and fade' },
+  { id: 'fade', label: 'Fade only' },
+  { id: 'wipe', label: 'Wipe up' },
+  { id: 'blur', label: 'Blur in' },
+  { id: 'none', label: 'Static' },
+]
+
 export const FONTS: { id: FontId; label: string; stack: string }[] = [
   { id: 'grotesk', label: 'Space Grotesk', stack: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif" },
   { id: 'playfair', label: 'Playfair Display', stack: "'Playfair Display', Georgia, 'Times New Roman', serif" },
@@ -91,9 +103,27 @@ export const ACCENTS = ['#cdff4a', '#5ee8ff', '#ffb45e', '#ff6fae', '#b48cff', '
 export const GROUNDS = ['#07080a', '#101318', '#0a1220', '#140f14', '#0d1410', '#f2f0ea', '#e7ebee']
 
 export const starter: Content = {
-  mode: 'event',
+  mode: 'carousel',
   format: '4:5',
   effect: 'aurora',
+  anim: 'rise',
+  slides: [
+    {
+      kicker: 'ELECTRIFICATION',
+      headline: 'Electrify the use, not the meter',
+      sub: 'A share of final energy counts fuel burned. A share of useful energy counts the service actually delivered.',
+    },
+    {
+      kicker: 'WHERE THE WASTE SITS',
+      headline: 'The loss is at the point of use',
+      sub: 'An electric motor or a heat pump delivers the same service with a fraction of the energy that combustion needs.',
+    },
+    {
+      kicker: 'TWO NUMBERS, NOT ONE',
+      headline: 'A share alone can flatter a dirty grid',
+      sub: 'Useful-energy electrification has to be read with the carbon intensity behind it, or a rising share reads as progress while emissions barely move.',
+    },
+  ],
   font: 'grotesk',
   chartType: 'area',
   portraitPos: 'right',

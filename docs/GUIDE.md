@@ -4,15 +4,26 @@ A single static page that turns a few fields into a post ready image at exact pl
 
 Live at https://electrifysimon.github.io/social-cards/
 
-## 🎴 The three cards
+## 🎴 The four cards
 
 | Mode | Use it for | Main field |
 |---|---|---|
 | Event | You speaking, a session, a panel | Headline, date, venue, portrait |
 | Number | One figure that carries the argument | Value, unit, takeaway |
 | Story chart | A trend with a shape | CSV, chart type, callouts |
+| Carousel | A short argument in three to nine slides | Kicker, headline, subline per slide |
 
 Format is 4:5 portrait (1080 by 1350) or 1:1 square (1080 by 1080).
+
+## 🎠 The carousel
+
+Each slide is a frame with one sentence on it: a kicker at the top, the headline in the middle, a subline under it, and the byline at the foot. The counter at the top right shows where you are, 01 / 03.
+
+Add, duplicate and delete slides from the rail, and step between them with the arrows. Every slide keeps its own kicker, headline and subline; the byline, palette, typeface and background are shared by the whole set, so nine slides cannot drift apart.
+
+The animation dropdown sets how each slide's copy enters: rise and fade, fade only, wipe up, blur in, or static. It replays when you change slide or change the preset.
+
+Two exports belong to the carousel. All slides, PNG saves one file per slide in order, suffixed 01, 02, 03. PDF for LinkedIn makes a single document with one page per slide at the card's own size, which is the format LinkedIn expects for a document post.
 
 ## ⌨️ Filling a card
 
@@ -61,6 +72,8 @@ White on dark is inverted against the QR spec. Phone cameras read it. Some handh
 | Download | 1080 by 1350 or 1080 by 1080 | About 1.5 MB, export takes a second |
 | Copy PNG | Same | Straight to the clipboard for pasting into a post |
 | Animated GIF | Same pixels | 32 frames at 50 ms, then a 2 second hold on the finished card |
+| All slides, PNG | Carousel only | One file per slide, numbered in order |
+| PDF for LinkedIn | Carousel only | One page per slide at the card's size, about 0.4 MB for three |
 
 Encoding a GIF takes about 16 seconds and lands around 4 MB. That 2 second hold at the end stops the loop snapping back to the empty frame, which is what makes a short loop tiring to look at.
 
