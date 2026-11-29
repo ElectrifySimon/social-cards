@@ -49,5 +49,3 @@ Replace `src/assets/portrait.png` with any transparent PNG and the card picks it
 ## Licence
 
 MIT. See `LICENSE`.
-
-
