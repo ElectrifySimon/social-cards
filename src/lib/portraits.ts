@@ -25,7 +25,7 @@ export const PORTRAITS: PortraitPreset[] = [
   { id: 'studio', label: 'Studio, hand raised', src: studio, scale: { '4:5': 74, '1:1': 74 } },
   { id: 'summit-hand', label: 'Summit, mic in hand', src: summitHand, scale: { '4:5': 74, '1:1': 74 } },
   { id: 'summit-turn', label: 'Summit, turned to the room', src: summitTurn, scale: { '4:5': 74, '1:1': 74 } },
-  { id: 'podium-mics', label: 'Podium, two mics', src: podiumMics, scale: { '4:5': 74, '1:1': 74 } },
+  { id: 'podium-mics', label: 'Podium, two mics', src: podiumMics, scale: { '4:5': 74, '1:1': 70 } },
   { id: 'standing', label: 'Full length, standing', src: standing, scale: { '4:5': 42, '1:1': 34 } },
 ]
 
