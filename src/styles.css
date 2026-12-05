@@ -83,7 +83,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:radial-gradient(circle at 55% 55%,rgba(7,8,10,.96) 0%,rgba(7,8,10,.82) 42%,rgba(7,8,10,0) 70%)}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(100deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.72) 38%,rgba(7,8,10,0) 62%)}
-.portrait-wrap{position:absolute;bottom:0;z-index:2;will-change:transform,opacity}
+.portrait-wrap{position:absolute;bottom:0;z-index:2;will-change:transform,opacity;
+  /* the cut ends mid-torso, so dissolve it into the card instead of stopping on a hard line */
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,rgba(0,0,0,.55) 92%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 78%,rgba(0,0,0,.55) 92%,transparent 100%)}
 .portrait-wrap.right{right:-26px}
 .portrait-wrap.left{left:-26px}
 .portrait{width:100%;height:auto;display:block;
