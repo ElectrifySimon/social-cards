@@ -6,6 +6,7 @@ import { cardBlob, copyPng, downloadBlob } from './lib/export'
 import { recordGif } from './lib/gif'
 import { slug } from './lib/format'
 import { loadContent, saveContent } from './lib/store'
+import { presetScale } from './lib/portraits'
 import { DURATION } from './lib/timeline'
 import { DIMS, type Content } from './lib/types'
 
@@ -60,6 +61,12 @@ export default function App() {
     const next = { ...prev, ...patch }
     if (prev.portraitPos === 'right' && prev.portraitScale > 0) lastRightScale.current = prev.portraitScale
     if (next.portraitPos === 'right' && prev.portraitPos === 'left') next.portraitScale = lastRightScale.current
+    // a bundled cut-out brings its own width for the format, and it beats the remembered one
+    if (patch.portraitSrc !== undefined || patch.format !== undefined) {
+      const fit = presetScale(next.portraitSrc, next.format)
+      if (fit !== null) next.portraitScale = fit
+    }
+    if (next.portraitPos === 'right') lastRightScale.current = next.portraitScale
     return next
   })
 
