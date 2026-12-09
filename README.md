@@ -7,10 +7,10 @@
 <p align="center">One card, a cut-out portrait, a QR code. Exported in seconds.</p>
 
 <p align="center">
-  <a href="https://electrifysimon.github.io/social-cards/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
-  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/social-cards?style=flat-square&color=9AA3AD&labelColor=0E1116">
+  <a href="https://electrifysimon.github.io/social-cards/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=3A434E"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/social-cards?style=flat-square&color=2A323C&labelColor=3A434E">
 </p>
 
 ## What it does
