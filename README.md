@@ -4,7 +4,7 @@
 
 <h1 align="center">Event card</h1>
 
-<p align="center">One card, a cut-out portrait, a QR code. Exported in seconds.</p>
+<p align="center">One card, a cut-out portrait, a QR code.</p>
 
 <p align="center">
   <a href="https://electrifysimon.github.io/social-cards/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=3A434E"></a>
@@ -13,39 +13,41 @@
   <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/social-cards?style=flat-square&color=2A323C&labelColor=3A434E">
 </p>
 
-## What it does
+Event card builds one card type and tries to finish it in under a minute. A cut-out portrait is cropped at the microphone line and can be moved and scaled, while the text side carries a small label, a headline, a supporting line, a date, a footer, and a name and affiliation block. A QR code takes a link, a line of text or an uploaded image, two formats cover the usual post sizes, and export writes the card straight to the clipboard or to disk.
 
-A single card type, built to be finished in under a minute.
+## Summary
 
-- Cut-out portrait, cropped at the microphone line, with size and position controls.
-- Small label, headline, supporting line, date and footer.
-- Name and affiliation block.
-- QR code from a link, a line of text, or an uploaded image.
-- 4:5 (1080 by 1350) or 1:1 (1080 by 1080).
+| Field | Value |
+|---|---|
+| What it is | Single-card editor for event announcements, portrait and QR included |
+| Formats | 4:5 at 1080 by 1350, and 1:1 at 1080 square |
+| Portrait | Transparent PNG, cropped at the microphone line, movable and scalable |
+| Output | PNG at 1080 wide, clipboard copy, or an animated GIF |
+| Live page | https://electrifysimon.github.io/social-cards/ |
+| Stack | React 19, Vite, SnapDOM, gifenc |
+| Build | `npm install`, then `npm run build` |
+| Server | None; nothing is uploaded |
 
-## Export
+## Interface
 
-Download writes a 1080 wide PNG. Copy PNG puts the same image on the clipboard. Animated GIF writes 32 frames at 50 ms with a two second hold on the finished card.
+Control rail holds the portrait controls, the text fields, the QR source and the format switch. Composition happens once and then export, so there is no project file and no saved state beyond what is on screen. Download writes a PNG at 1080 wide, the copy action puts the same image on the clipboard, and the animated export writes 32 frames at 50 ms with a two second hold on the finished card.
 
-## Run it
+## Data sources
+
+No data sources ship with the repository. Text is typed into the card, the portrait is either the bundled placeholder or an uploaded transparent PNG, and the QR code is generated in the browser from a link or a line of text.
+
+## Local build
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173/social-cards/
-npm run build    # dist/
+npm run build    # static bundle in dist/
 ```
 
-## How it works
+## Constraints
 
-React 19, Vite, SnapDOM for DOM to PNG, gifenc for the GIF, self-hosted fonts. No backend, nothing uploaded.
-
-Replace `src/assets/portrait.png` with any transparent PNG and the card picks it up, or upload one in the rail.
-
-## Limits
-
-- One card type on purpose. Number cards and chart cards live in [carousel-card](https://github.com/ElectrifySimon/carousel-card).
-- The published site is passphrase gated.
+Cards come in two fixed formats and one layout, so the tool does not adapt to other post shapes. The animated export stops at 32 frames, which suits a short reveal on a social feed, and a portrait needs a transparent PNG to read as a clean cut-out against the card.
 
 ## Licence
 
-MIT. See `LICENSE`.
+This is a personal project, published for anyone to use under the MIT licence in LICENSE. The software is provided as is, without warranty and without liability, as set out there.
